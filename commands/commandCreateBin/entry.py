@@ -983,7 +983,7 @@ def command_created(args: adsk.core.CommandCreatedEventArgs):
 
     previewGroup = inputs.addGroupCommandInput(PREVIEW_GROUP_ID, i18n.t('common.preview'))
     previewGroup.isExpanded = commandUIState.getState(PREVIEW_GROUP_ID)
-    commandUIState.registerCommandInput(userChangesGroup)
+    commandUIState.registerCommandInput(previewGroup)
     showPreviewCheckboxInput =  previewGroup.children.addBoolValueInput(SHOW_PREVIEW_INPUT, i18n.t('bin.show_auto_update_preview_slow'), True, '', False)
     commandUIState.registerCommandInput(showPreviewCheckboxInput)
     showPreviewManual = previewGroup.children.addBoolValueInput(SHOW_PREVIEW_MANUAL_INPUT, i18n.t('bin.update_preview_once'), False, '', False)
