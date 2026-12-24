@@ -15,6 +15,14 @@ from ...lib.gridfinityUtils import commonUtils
 from ...lib.gridfinityUtils import const
 from ...lib.gridfinityUtils import labelGenerator
 from ...lib.gridfinityUtils.binBodyLipGeneratorInput import LIP_TYPES, LIP_TYPE_LIGHT, lipHeight, lipTypes
+from ...lib.gridfinityUtils.binSlidingLidGeneratorInput import (
+    PULL_STYLES,
+    SIDE_LIP_STYLES,
+    SIDE_LIP_STYLE_CHAMFER,
+    SLIDING_LID_OUTPUTS,
+    SLIDING_LID_OUTPUT_LID_ONLY,
+    slidingLidMinBodyHeight,
+)
 from ...lib.gridfinityUtils import compartmentLayout
 from ...lib.gridfinityUtils import binShape
 from ...lib.gridfinityUtils import binGrid
@@ -110,6 +118,7 @@ local_handlers = []
 BIN_BASIC_SIZES_GROUP = "bin_basic_sizes_group"
 BIN_DIMENSIONS_GROUP = "bin_dimensions_group"
 BIN_FEATURES_GROUP = "bin_features_group"
+BIN_SLIDING_LID_GROUP_ID = 'bin_sliding_lid_group'
 BIN_COMPARTMENTS_GROUP_ID = 'compartments_group'
 BIN_SCOOP_GROUP_ID = 'bin_scoop_group'
 BIN_TAB_FEATURES_GROUP_ID = 'bin_tab_features_group'
@@ -172,6 +181,29 @@ BIN_CREASE_DEPTH_INPUT_ID = 'wall_crease_depth'
 BIN_CREASE_MIN_LENGTH_INPUT_ID = 'wall_crease_min_length'
 BIN_CREASE_MAX_PANEL_LENGTH_INPUT_ID = 'wall_crease_max_panel_length'
 BIN_CREASE_MIN_HEIGHT_INPUT_ID = 'wall_crease_min_height'
+# sliding lid inputs, see binSlidingLidGenerator
+BIN_HAS_SLIDING_LID_INPUT_ID = 'bin_has_sliding_lid'
+BIN_SLIDING_LID_OUTPUT_INPUT_ID = 'bin_sliding_lid_output'
+BIN_SLIDING_LID_SIDE_LIP_STYLE_INPUT_ID = 'bin_sliding_lid_side_lip_style'
+BIN_SLIDING_LID_LIP_ON_LID_INPUT_ID = 'bin_sliding_lid_lip_on_lid'
+BIN_SLIDING_LID_FULL_HEIGHT_CHAMFER_INPUT_ID = 'bin_sliding_lid_full_height_chamfer'
+BIN_SLIDING_LID_PULL_STYLE_INPUT_ID = 'bin_sliding_lid_pull_style'
+BIN_SLIDING_LID_HEADROOM_INPUT_ID = 'bin_sliding_lid_headroom'
+BIN_SLIDING_LID_THICKNESS_INPUT_ID = 'bin_sliding_lid_thickness'
+BIN_SLIDING_LID_MIN_WALL_INPUT_ID = 'bin_sliding_lid_min_wall'
+BIN_SLIDING_LID_MIN_SUPPORT_INPUT_ID = 'bin_sliding_lid_min_support'
+BIN_SLIDING_LID_CLEARANCE_INPUT_ID = 'bin_sliding_lid_clearance'
+BIN_SLIDING_LID_LIP_CLEARANCE_INPUT_ID = 'bin_sliding_lid_lip_clearance'
+BIN_SLIDING_LID_LIP_ANGLE_INPUT_ID = 'bin_sliding_lid_lip_angle'
+BIN_SLIDING_LID_FRONT_SUPPORT_ENABLED_INPUT_ID = 'bin_sliding_lid_front_support_enabled'
+BIN_SLIDING_LID_FRONT_SUPPORT_WIDTH_INPUT_ID = 'bin_sliding_lid_front_support_width'
+BIN_SLIDING_LID_NUBS_ENABLED_INPUT_ID = 'bin_sliding_lid_nubs_enabled'
+BIN_SLIDING_LID_CUTOUT_ENABLED_INPUT_ID = 'bin_sliding_lid_cutout_enabled'
+BIN_SLIDING_LID_CUTOUT_WIDTH_INPUT_ID = 'bin_sliding_lid_cutout_width'
+BIN_SLIDING_LID_CUTOUT_LENGTH_INPUT_ID = 'bin_sliding_lid_cutout_length'
+BIN_SLIDING_LID_CUTOUT_RADIUS_INPUT_ID = 'bin_sliding_lid_cutout_radius'
+BIN_SLIDING_LID_CUTOUT_OFFSET_X_INPUT_ID = 'bin_sliding_lid_cutout_offset_x'
+BIN_SLIDING_LID_CUTOUT_OFFSET_Y_INPUT_ID = 'bin_sliding_lid_cutout_offset_y'
 # replaced by the drawing, still read from defaults saved before it
 LEGACY_COMPARTMENTS_GRID_TYPE_ID = 'compartments_grid_type'
 LEGACY_COMPARTMENTS_GRID_TYPE_CUSTOM = 'Custom grid'
@@ -237,11 +269,33 @@ STATE_INPUT_IDS = {
     'creaseMinLength': BIN_CREASE_MIN_LENGTH_INPUT_ID,
     'creaseMaxPanelLength': BIN_CREASE_MAX_PANEL_LENGTH_INPUT_ID,
     'creaseMinHeight': BIN_CREASE_MIN_HEIGHT_INPUT_ID,
+    'hasSlidingLid': BIN_HAS_SLIDING_LID_INPUT_ID,
+    'slidingLidOutput': BIN_SLIDING_LID_OUTPUT_INPUT_ID,
+    'slidingLidSideLipStyle': BIN_SLIDING_LID_SIDE_LIP_STYLE_INPUT_ID,
+    'slidingLidLipOnLid': BIN_SLIDING_LID_LIP_ON_LID_INPUT_ID,
+    'slidingLidFullHeightChamfer': BIN_SLIDING_LID_FULL_HEIGHT_CHAMFER_INPUT_ID,
+    'slidingLidPullStyle': BIN_SLIDING_LID_PULL_STYLE_INPUT_ID,
+    'slidingLidHeadroom': BIN_SLIDING_LID_HEADROOM_INPUT_ID,
+    'slidingLidThickness': BIN_SLIDING_LID_THICKNESS_INPUT_ID,
+    'slidingLidMinWallThickness': BIN_SLIDING_LID_MIN_WALL_INPUT_ID,
+    'slidingLidMinSupport': BIN_SLIDING_LID_MIN_SUPPORT_INPUT_ID,
+    'slidingLidClearance': BIN_SLIDING_LID_CLEARANCE_INPUT_ID,
+    'slidingLidLipClearance': BIN_SLIDING_LID_LIP_CLEARANCE_INPUT_ID,
+    'slidingLidFrontSupportEnabled': BIN_SLIDING_LID_FRONT_SUPPORT_ENABLED_INPUT_ID,
+    'slidingLidFrontSupportWidth': BIN_SLIDING_LID_FRONT_SUPPORT_WIDTH_INPUT_ID,
+    'slidingLidNubsEnabled': BIN_SLIDING_LID_NUBS_ENABLED_INPUT_ID,
+    'slidingLidCutoutEnabled': BIN_SLIDING_LID_CUTOUT_ENABLED_INPUT_ID,
+    'slidingLidCutoutWidth': BIN_SLIDING_LID_CUTOUT_WIDTH_INPUT_ID,
+    'slidingLidCutoutLength': BIN_SLIDING_LID_CUTOUT_LENGTH_INPUT_ID,
+    'slidingLidCutoutRadius': BIN_SLIDING_LID_CUTOUT_RADIUS_INPUT_ID,
+    'slidingLidCutoutOffsetX': BIN_SLIDING_LID_CUTOUT_OFFSET_X_INPUT_ID,
+    'slidingLidCutoutOffsetY': BIN_SLIDING_LID_CUTOUT_OFFSET_Y_INPUT_ID,
 }
 # angles are kept as the expression typed in, see CommandUiState.onInputUpdate
 STATE_ANGLE_INPUT_IDS = {
     'tabOverhangAngle': BIN_TAB_ANGLE_INPUT_ID,
     'tabTopAngle': BIN_TAB_TOP_ANGLE_INPUT_ID,
+    'slidingLidLipAngle': BIN_SLIDING_LID_LIP_ANGLE_INPUT_ID,
 }
 
 INFO_BROWSER = 'info_page'
@@ -283,6 +337,7 @@ def initDefaultUiState():
     commandUIState.initValue(BIN_BASIC_SIZES_GROUP, True, adsk.core.GroupCommandInput.classType())
     commandUIState.initValue(BIN_DIMENSIONS_GROUP, True, adsk.core.GroupCommandInput.classType())
     commandUIState.initValue(BIN_FEATURES_GROUP, True, adsk.core.GroupCommandInput.classType())
+    commandUIState.initValue(BIN_SLIDING_LID_GROUP_ID, False, adsk.core.GroupCommandInput.classType())
     commandUIState.initValue(BIN_COMPARTMENTS_GROUP_ID, True, adsk.core.GroupCommandInput.classType())
     commandUIState.initValue(BIN_COMPARTMENTS_SHOW_LAYOUT_ID, DEFAULT_STATE.showCompartmentsLayout, adsk.core.BoolValueCommandInput.classType())
     commandUIState.initValue(BIN_SCOOP_GROUP_ID, True, adsk.core.GroupCommandInput.classType())
@@ -316,6 +371,29 @@ def initDefaultUiState():
     commandUIState.initValue(BIN_CREASE_MIN_LENGTH_INPUT_ID, DEFAULT_STATE.creaseMinLength, adsk.core.ValueCommandInput.classType())
     commandUIState.initValue(BIN_CREASE_MAX_PANEL_LENGTH_INPUT_ID, DEFAULT_STATE.creaseMaxPanelLength, adsk.core.ValueCommandInput.classType())
     commandUIState.initValue(BIN_CREASE_MIN_HEIGHT_INPUT_ID, DEFAULT_STATE.creaseMinHeight, adsk.core.ValueCommandInput.classType())
+
+    commandUIState.initValue(BIN_HAS_SLIDING_LID_INPUT_ID, DEFAULT_STATE.hasSlidingLid, adsk.core.BoolValueCommandInput.classType())
+    commandUIState.initValue(BIN_SLIDING_LID_OUTPUT_INPUT_ID, DEFAULT_STATE.slidingLidOutput, adsk.core.DropDownCommandInput.classType())
+    commandUIState.initValue(BIN_SLIDING_LID_SIDE_LIP_STYLE_INPUT_ID, DEFAULT_STATE.slidingLidSideLipStyle, adsk.core.DropDownCommandInput.classType())
+    commandUIState.initValue(BIN_SLIDING_LID_LIP_ON_LID_INPUT_ID, DEFAULT_STATE.slidingLidLipOnLid, adsk.core.BoolValueCommandInput.classType())
+    commandUIState.initValue(BIN_SLIDING_LID_FULL_HEIGHT_CHAMFER_INPUT_ID, DEFAULT_STATE.slidingLidFullHeightChamfer, adsk.core.BoolValueCommandInput.classType())
+    commandUIState.initValue(BIN_SLIDING_LID_PULL_STYLE_INPUT_ID, DEFAULT_STATE.slidingLidPullStyle, adsk.core.DropDownCommandInput.classType())
+    commandUIState.initValue(BIN_SLIDING_LID_HEADROOM_INPUT_ID, DEFAULT_STATE.slidingLidHeadroom, adsk.core.ValueCommandInput.classType())
+    commandUIState.initValue(BIN_SLIDING_LID_THICKNESS_INPUT_ID, DEFAULT_STATE.slidingLidThickness, adsk.core.ValueCommandInput.classType())
+    commandUIState.initValue(BIN_SLIDING_LID_MIN_WALL_INPUT_ID, DEFAULT_STATE.slidingLidMinWallThickness, adsk.core.ValueCommandInput.classType())
+    commandUIState.initValue(BIN_SLIDING_LID_MIN_SUPPORT_INPUT_ID, DEFAULT_STATE.slidingLidMinSupport, adsk.core.ValueCommandInput.classType())
+    commandUIState.initValue(BIN_SLIDING_LID_CLEARANCE_INPUT_ID, DEFAULT_STATE.slidingLidClearance, adsk.core.ValueCommandInput.classType())
+    commandUIState.initValue(BIN_SLIDING_LID_LIP_CLEARANCE_INPUT_ID, DEFAULT_STATE.slidingLidLipClearance, adsk.core.ValueCommandInput.classType())
+    commandUIState.initValue(BIN_SLIDING_LID_LIP_ANGLE_INPUT_ID, angleExpression(DEFAULT_STATE.slidingLidLipAngle), adsk.core.ValueCommandInput.classType())
+    commandUIState.initValue(BIN_SLIDING_LID_FRONT_SUPPORT_ENABLED_INPUT_ID, DEFAULT_STATE.slidingLidFrontSupportEnabled, adsk.core.BoolValueCommandInput.classType())
+    commandUIState.initValue(BIN_SLIDING_LID_FRONT_SUPPORT_WIDTH_INPUT_ID, DEFAULT_STATE.slidingLidFrontSupportWidth, adsk.core.ValueCommandInput.classType())
+    commandUIState.initValue(BIN_SLIDING_LID_NUBS_ENABLED_INPUT_ID, DEFAULT_STATE.slidingLidNubsEnabled, adsk.core.BoolValueCommandInput.classType())
+    commandUIState.initValue(BIN_SLIDING_LID_CUTOUT_ENABLED_INPUT_ID, DEFAULT_STATE.slidingLidCutoutEnabled, adsk.core.BoolValueCommandInput.classType())
+    commandUIState.initValue(BIN_SLIDING_LID_CUTOUT_WIDTH_INPUT_ID, DEFAULT_STATE.slidingLidCutoutWidth, adsk.core.ValueCommandInput.classType())
+    commandUIState.initValue(BIN_SLIDING_LID_CUTOUT_LENGTH_INPUT_ID, DEFAULT_STATE.slidingLidCutoutLength, adsk.core.ValueCommandInput.classType())
+    commandUIState.initValue(BIN_SLIDING_LID_CUTOUT_RADIUS_INPUT_ID, DEFAULT_STATE.slidingLidCutoutRadius, adsk.core.ValueCommandInput.classType())
+    commandUIState.initValue(BIN_SLIDING_LID_CUTOUT_OFFSET_X_INPUT_ID, DEFAULT_STATE.slidingLidCutoutOffsetX, adsk.core.ValueCommandInput.classType())
+    commandUIState.initValue(BIN_SLIDING_LID_CUTOUT_OFFSET_Y_INPUT_ID, DEFAULT_STATE.slidingLidCutoutOffsetY, adsk.core.ValueCommandInput.classType())
 
     commandUIState.initValue(BIN_COMPARTMENTS_GRID_BASE_WIDTH_ID, DEFAULT_STATE.compartmentsX, adsk.core.IntegerSpinnerCommandInput.classType())
     commandUIState.initValue(BIN_COMPARTMENTS_GRID_BASE_LENGTH_ID, DEFAULT_STATE.compartmentsY, adsk.core.IntegerSpinnerCommandInput.classType())
@@ -715,6 +793,31 @@ def is_all_input_valid(inputs: adsk.core.CommandInputs):
         result = result and inputs.itemById(BIN_CREASE_DEPTH_INPUT_ID).value > 0
         result = result and inputs.itemById(BIN_CREASE_MAX_PANEL_LENGTH_INPUT_ID).value > 0
 
+    has_sliding_lid: adsk.core.BoolValueCommandInput = inputs.itemById(BIN_HAS_SLIDING_LID_INPUT_ID)
+    if bin_generate_body.value and has_sliding_lid.value and i18n.key(binTypeDropdownInput.selectedItem.name) != BIN_TYPE_SOLID and not isShaped():
+        lidHeadroom = inputs.itemById(BIN_SLIDING_LID_HEADROOM_INPUT_ID).value
+        lidThickness = inputs.itemById(BIN_SLIDING_LID_THICKNESS_INPUT_ID).value
+        lidMinWall = inputs.itemById(BIN_SLIDING_LID_MIN_WALL_INPUT_ID).value
+        lidMinSupport = inputs.itemById(BIN_SLIDING_LID_MIN_SUPPORT_INPUT_ID).value
+        lidClearance = inputs.itemById(BIN_SLIDING_LID_CLEARANCE_INPUT_ID).value
+        lidLipClearance = inputs.itemById(BIN_SLIDING_LID_LIP_CLEARANCE_INPUT_ID).value
+        lidLipAngle = inputs.itemById(BIN_SLIDING_LID_LIP_ANGLE_INPUT_ID).value
+        lidFrontSupportOn = inputs.itemById(BIN_SLIDING_LID_FRONT_SUPPORT_ENABLED_INPUT_ID).value
+        lidFrontSupportW = inputs.itemById(BIN_SLIDING_LID_FRONT_SUPPORT_WIDTH_INPUT_ID).value
+        result = result and lidHeadroom >= 0 and lidThickness >= 0 and lidMinWall >= 0 and lidMinSupport >= 0
+        result = result and lidClearance >= 0 and lidClearance <= 0.15
+        result = result and lidLipClearance >= 0 and lidLipClearance <= 0.1
+        result = result and lidLipAngle >= math.radians(45) and lidLipAngle <= math.radians(90)
+        result = result and (not lidFrontSupportOn or (lidFrontSupportW > 0.0 and lidFrontSupportW <= 1.5))
+        if inputs.itemById(BIN_SLIDING_LID_CUTOUT_ENABLED_INPUT_ID).value:
+            result = result and inputs.itemById(BIN_SLIDING_LID_CUTOUT_WIDTH_INPUT_ID).value >= 0
+            result = result and inputs.itemById(BIN_SLIDING_LID_CUTOUT_LENGTH_INPUT_ID).value >= 0
+            result = result and inputs.itemById(BIN_SLIDING_LID_CUTOUT_RADIUS_INPUT_ID).value >= 0
+        lidOutput = i18n.key(inputs.itemById(BIN_SLIDING_LID_OUTPUT_INPUT_ID).selectedItem.name)
+        if lidOutput != SLIDING_LID_OUTPUT_LID_ONLY:
+            bodyTopH = (bin_height.value * height_unit.value - const.BIN_BASE_HEIGHT) if height_unit.value >= const.BIN_BASE_HEIGHT else ((bin_height.value - 1) * height_unit.value)
+            result = result and bodyTopH >= slidingLidMinBodyHeight(bin_wall_thickness.value, lidHeadroom, lidThickness, lidMinWall, lidMinSupport)
+
     if bin_generate_body.value and i18n.key(binTypeDropdownInput.selectedItem.name) == BIN_TYPE_HOLLOW:
         if has_scoop.value:
             result = result and binScoopMaxRadius.value > 0
@@ -863,6 +966,143 @@ def command_created(args: adsk.core.CommandCreatedEventArgs):
         creaseValueInput.minimumValue = minimum
         creaseValueInput.isMinimumInclusive = True
         commandUIState.registerCommandInput(creaseValueInput)
+
+    slidingLidGroup: adsk.core.GroupCommandInput = inputs.addGroupCommandInput(BIN_SLIDING_LID_GROUP_ID, i18n.t('bin.sliding_lid'))
+    slidingLidGroup.isExpanded = commandUIState.getState(BIN_SLIDING_LID_GROUP_ID)
+    commandUIState.registerCommandInput(slidingLidGroup)
+    hasSlidingLidInput = slidingLidGroup.children.addBoolValueInput(BIN_HAS_SLIDING_LID_INPUT_ID, i18n.t('bin.enable_sliding_lid'), True, '', commandUIState.getState(BIN_HAS_SLIDING_LID_INPUT_ID))
+    hasSlidingLidInput.tooltip = i18n.t('bin.enable_sliding_lid_tooltip')
+    commandUIState.registerCommandInput(hasSlidingLidInput)
+
+    slidingLidOutputInput = slidingLidGroup.children.addDropDownCommandInput(BIN_SLIDING_LID_OUTPUT_INPUT_ID, i18n.t('bin.sliding_lid_output'), adsk.core.DropDownStyles.TextListDropDownStyle)
+    for option in SLIDING_LID_OUTPUTS:
+        slidingLidOutputInput.listItems.add(i18n.item(option), option == commandUIState.getState(BIN_SLIDING_LID_OUTPUT_INPUT_ID))
+    commandUIState.registerCommandInput(slidingLidOutputInput)
+
+    if commandUIState.getState(BIN_SLIDING_LID_SIDE_LIP_STYLE_INPUT_ID) not in SIDE_LIP_STYLES:
+        commandUIState.setValue(BIN_SLIDING_LID_SIDE_LIP_STYLE_INPUT_ID, DEFAULT_STATE.slidingLidSideLipStyle)
+    slidingLidSideLipStyleInput = slidingLidGroup.children.addDropDownCommandInput(BIN_SLIDING_LID_SIDE_LIP_STYLE_INPUT_ID, i18n.t('bin.sliding_lid_side_lip_style'), adsk.core.DropDownStyles.TextListDropDownStyle)
+    slidingLidSideLipStyleInput.tooltip = i18n.t('bin.sliding_lid_side_lip_style_tooltip')
+    for option in SIDE_LIP_STYLES:
+        slidingLidSideLipStyleInput.listItems.add(i18n.item(option), option == commandUIState.getState(BIN_SLIDING_LID_SIDE_LIP_STYLE_INPUT_ID))
+    commandUIState.registerCommandInput(slidingLidSideLipStyleInput)
+
+    slidingLidLipOnLidInput = slidingLidGroup.children.addBoolValueInput(
+        BIN_SLIDING_LID_LIP_ON_LID_INPUT_ID,
+        i18n.t('bin.sliding_lid_lip_on_lid'),
+        True,
+        '',
+        commandUIState.getState(BIN_SLIDING_LID_LIP_ON_LID_INPUT_ID),
+    )
+    slidingLidLipOnLidInput.tooltip = i18n.t('bin.sliding_lid_lip_on_lid_tooltip')
+    commandUIState.registerCommandInput(slidingLidLipOnLidInput)
+
+    slidingLidLipClearanceInput = slidingLidGroup.children.addValueInput(
+        BIN_SLIDING_LID_LIP_CLEARANCE_INPUT_ID,
+        i18n.t('bin.sliding_lid_lip_clearance'),
+        defaultLengthUnits,
+        adsk.core.ValueInput.createByReal(commandUIState.getState(BIN_SLIDING_LID_LIP_CLEARANCE_INPUT_ID)),
+    )
+    slidingLidLipClearanceInput.tooltip = i18n.t('bin.sliding_lid_lip_clearance_tooltip')
+    slidingLidLipClearanceInput.minimumValue = 0.0
+    slidingLidLipClearanceInput.isMinimumInclusive = True
+    slidingLidLipClearanceInput.maximumValue = 0.1
+    slidingLidLipClearanceInput.isMaximumInclusive = True
+    commandUIState.registerCommandInput(slidingLidLipClearanceInput)
+
+    slidingLidLipAngleInput = slidingLidGroup.children.addValueInput(
+        BIN_SLIDING_LID_LIP_ANGLE_INPUT_ID,
+        i18n.t('bin.sliding_lid_lip_angle'),
+        'deg',
+        adsk.core.ValueInput.createByString(str(commandUIState.getState(BIN_SLIDING_LID_LIP_ANGLE_INPUT_ID))),
+    )
+    slidingLidLipAngleInput.tooltip = i18n.t('bin.sliding_lid_lip_angle_tooltip')
+    slidingLidLipAngleInput.minimumValue = math.radians(45)
+    slidingLidLipAngleInput.isMinimumInclusive = True
+    slidingLidLipAngleInput.maximumValue = math.radians(90)
+    slidingLidLipAngleInput.isMaximumInclusive = True
+    commandUIState.registerCommandInput(slidingLidLipAngleInput)
+
+    slidingLidFullHeightChamferInput = slidingLidGroup.children.addBoolValueInput(
+        BIN_SLIDING_LID_FULL_HEIGHT_CHAMFER_INPUT_ID,
+        i18n.t('bin.sliding_lid_full_height_chamfer'),
+        True,
+        '',
+        commandUIState.getState(BIN_SLIDING_LID_FULL_HEIGHT_CHAMFER_INPUT_ID),
+    )
+    slidingLidFullHeightChamferInput.tooltip = i18n.t('bin.sliding_lid_full_height_chamfer_tooltip')
+    commandUIState.registerCommandInput(slidingLidFullHeightChamferInput)
+
+    slidingLidPullStyleInput = slidingLidGroup.children.addDropDownCommandInput(BIN_SLIDING_LID_PULL_STYLE_INPUT_ID, i18n.t('bin.sliding_lid_pull_style'), adsk.core.DropDownStyles.TextListDropDownStyle)
+    for option in PULL_STYLES:
+        slidingLidPullStyleInput.listItems.add(i18n.item(option), option == commandUIState.getState(BIN_SLIDING_LID_PULL_STYLE_INPUT_ID))
+    commandUIState.registerCommandInput(slidingLidPullStyleInput)
+
+    for (inputId, labelKey, tooltipKey, minVal, maxVal) in [
+        (BIN_SLIDING_LID_HEADROOM_INPUT_ID, 'bin.sliding_lid_headroom', 'bin.sliding_lid_headroom_tooltip', 0.0, None),
+        (BIN_SLIDING_LID_THICKNESS_INPUT_ID, 'bin.sliding_lid_thickness', 'bin.sliding_lid_thickness_tooltip', 0.0, 0.8),
+        (BIN_SLIDING_LID_MIN_WALL_INPUT_ID, 'bin.sliding_lid_min_wall', 'bin.sliding_lid_min_wall_tooltip', 0.0, 0.4),
+        (BIN_SLIDING_LID_MIN_SUPPORT_INPUT_ID, 'bin.sliding_lid_min_support', 'bin.sliding_lid_min_support_tooltip', 0.0, 0.6),
+        (BIN_SLIDING_LID_CLEARANCE_INPUT_ID, 'bin.sliding_lid_clearance', 'bin.sliding_lid_clearance_tooltip', 0.0, 0.15),
+    ]:
+        valInput = slidingLidGroup.children.addValueInput(inputId, i18n.t(labelKey), defaultLengthUnits, adsk.core.ValueInput.createByReal(commandUIState.getState(inputId)))
+        valInput.tooltip = i18n.t(tooltipKey)
+        valInput.minimumValue = minVal
+        valInput.isMinimumInclusive = True
+        if maxVal is not None:
+            valInput.maximumValue = maxVal
+            valInput.isMaximumInclusive = True
+        commandUIState.registerCommandInput(valInput)
+
+    slidingLidFrontSupportEnabledInput = slidingLidGroup.children.addBoolValueInput(
+        BIN_SLIDING_LID_FRONT_SUPPORT_ENABLED_INPUT_ID,
+        i18n.t('bin.sliding_lid_front_support_enabled'),
+        True,
+        '',
+        commandUIState.getState(BIN_SLIDING_LID_FRONT_SUPPORT_ENABLED_INPUT_ID),
+    )
+    slidingLidFrontSupportEnabledInput.tooltip = i18n.t('bin.sliding_lid_front_support_enabled_tooltip')
+    commandUIState.registerCommandInput(slidingLidFrontSupportEnabledInput)
+
+    slidingLidFrontSupportWidthInput = slidingLidGroup.children.addValueInput(
+        BIN_SLIDING_LID_FRONT_SUPPORT_WIDTH_INPUT_ID,
+        i18n.t('bin.sliding_lid_front_support_width'),
+        defaultLengthUnits,
+        adsk.core.ValueInput.createByReal(commandUIState.getState(BIN_SLIDING_LID_FRONT_SUPPORT_WIDTH_INPUT_ID)),
+    )
+    slidingLidFrontSupportWidthInput.tooltip = i18n.t('bin.sliding_lid_front_support_width_tooltip')
+    slidingLidFrontSupportWidthInput.minimumValue = 0.05
+    slidingLidFrontSupportWidthInput.isMinimumInclusive = True
+    slidingLidFrontSupportWidthInput.maximumValue = 1.5
+    slidingLidFrontSupportWidthInput.isMaximumInclusive = True
+    commandUIState.registerCommandInput(slidingLidFrontSupportWidthInput)
+
+    slidingLidNubsEnabledInput = slidingLidGroup.children.addBoolValueInput(
+        BIN_SLIDING_LID_NUBS_ENABLED_INPUT_ID,
+        i18n.t('bin.sliding_lid_nubs_enabled'),
+        True,
+        '',
+        commandUIState.getState(BIN_SLIDING_LID_NUBS_ENABLED_INPUT_ID),
+    )
+    slidingLidNubsEnabledInput.tooltip = i18n.t('bin.sliding_lid_nubs_enabled_tooltip')
+    commandUIState.registerCommandInput(slidingLidNubsEnabledInput)
+
+    slidingLidCutoutEnabledInput = slidingLidGroup.children.addBoolValueInput(BIN_SLIDING_LID_CUTOUT_ENABLED_INPUT_ID, i18n.t('bin.sliding_lid_cutout_enabled'), True, '', commandUIState.getState(BIN_SLIDING_LID_CUTOUT_ENABLED_INPUT_ID))
+    commandUIState.registerCommandInput(slidingLidCutoutEnabledInput)
+    for (inputId, labelKey, tooltipKey, minVal) in [
+        (BIN_SLIDING_LID_CUTOUT_WIDTH_INPUT_ID, 'bin.sliding_lid_cutout_width', 'bin.sliding_lid_cutout_width_tooltip', 0.0),
+        (BIN_SLIDING_LID_CUTOUT_LENGTH_INPUT_ID, 'bin.sliding_lid_cutout_length', 'bin.sliding_lid_cutout_length_tooltip', 0.0),
+        (BIN_SLIDING_LID_CUTOUT_RADIUS_INPUT_ID, 'bin.sliding_lid_cutout_radius', None, 0.0),
+        (BIN_SLIDING_LID_CUTOUT_OFFSET_X_INPUT_ID, 'bin.sliding_lid_cutout_offset_x', None, None),
+        (BIN_SLIDING_LID_CUTOUT_OFFSET_Y_INPUT_ID, 'bin.sliding_lid_cutout_offset_y', None, None),
+    ]:
+        valInput = slidingLidGroup.children.addValueInput(inputId, i18n.t(labelKey), defaultLengthUnits, adsk.core.ValueInput.createByReal(commandUIState.getState(inputId)))
+        if tooltipKey is not None:
+            valInput.tooltip = i18n.t(tooltipKey)
+        if minVal is not None:
+            valInput.minimumValue = minVal
+            valInput.isMinimumInclusive = True
+        commandUIState.registerCommandInput(valInput)
 
     compartmentsGroup: adsk.core.GroupCommandInput = inputs.addGroupCommandInput(BIN_COMPARTMENTS_GROUP_ID, i18n.t('bin.bin_compartments'))
     compartmentsGroup.isExpanded = commandUIState.getState(BIN_COMPARTMENTS_GROUP_ID)
@@ -1205,10 +1445,46 @@ def onChangeValidate():
     for inputId in [BIN_WITH_LIP_NOTCHES_INPUT_ID, BIN_LIP_TYPE_INPUT_ID, BIN_LIP_TOP_TRIMMED_INPUT_ID]:
         commandUIState.getInput(inputId).isEnabled = generateLip
 
-    canCrease = generateBody and not binType == BIN_TYPE_SOLID
+    canCrease = generateBody and not binType == BIN_TYPE_SOLID and not commandUIState.getState(BIN_HAS_SLIDING_LID_INPUT_ID)
     commandUIState.getInput(BIN_CREASES_INPUT_ID).isEnabled = canCrease
     for inputId in [BIN_CREASE_DEPTH_INPUT_ID, BIN_CREASE_MIN_LENGTH_INPUT_ID, BIN_CREASE_MAX_PANEL_LENGTH_INPUT_ID, BIN_CREASE_MIN_HEIGHT_INPUT_ID]:
         commandUIState.getInput(inputId).isEnabled = canCrease and commandUIState.getState(BIN_CREASES_INPUT_ID)
+
+    canSlideLid = generateBody and binType != BIN_TYPE_SOLID and not shaped
+    commandUIState.getInput(BIN_HAS_SLIDING_LID_INPUT_ID).isEnabled = canSlideLid
+    slidingLidOn = canSlideLid and commandUIState.getState(BIN_HAS_SLIDING_LID_INPUT_ID)
+    for inputId in [
+        BIN_SLIDING_LID_OUTPUT_INPUT_ID,
+        BIN_SLIDING_LID_SIDE_LIP_STYLE_INPUT_ID,
+        BIN_SLIDING_LID_PULL_STYLE_INPUT_ID,
+        BIN_SLIDING_LID_HEADROOM_INPUT_ID,
+        BIN_SLIDING_LID_THICKNESS_INPUT_ID,
+        BIN_SLIDING_LID_MIN_WALL_INPUT_ID,
+        BIN_SLIDING_LID_MIN_SUPPORT_INPUT_ID,
+        BIN_SLIDING_LID_CLEARANCE_INPUT_ID,
+        BIN_SLIDING_LID_FRONT_SUPPORT_ENABLED_INPUT_ID,
+        BIN_SLIDING_LID_NUBS_ENABLED_INPUT_ID,
+        BIN_SLIDING_LID_CUTOUT_ENABLED_INPUT_ID,
+    ]:
+        commandUIState.getInput(inputId).isEnabled = slidingLidOn
+    commandUIState.getInput(BIN_SLIDING_LID_FRONT_SUPPORT_WIDTH_INPUT_ID).isEnabled = (
+        slidingLidOn and commandUIState.getState(BIN_SLIDING_LID_FRONT_SUPPORT_ENABLED_INPUT_ID)
+    )
+    isChamfer = slidingLidOn and commandUIState.getState(BIN_SLIDING_LID_SIDE_LIP_STYLE_INPUT_ID) == SIDE_LIP_STYLE_CHAMFER
+    isLipOnLid = isChamfer and commandUIState.getState(BIN_SLIDING_LID_LIP_ON_LID_INPUT_ID)
+    commandUIState.getInput(BIN_SLIDING_LID_LIP_ON_LID_INPUT_ID).isEnabled = isChamfer
+    commandUIState.getInput(BIN_SLIDING_LID_FULL_HEIGHT_CHAMFER_INPUT_ID).isEnabled = isChamfer
+    commandUIState.getInput(BIN_SLIDING_LID_LIP_ANGLE_INPUT_ID).isEnabled = isChamfer
+    commandUIState.getInput(BIN_SLIDING_LID_LIP_CLEARANCE_INPUT_ID).isEnabled = isLipOnLid
+    cutoutOn = slidingLidOn and commandUIState.getState(BIN_SLIDING_LID_CUTOUT_ENABLED_INPUT_ID)
+    for inputId in [
+        BIN_SLIDING_LID_CUTOUT_WIDTH_INPUT_ID,
+        BIN_SLIDING_LID_CUTOUT_LENGTH_INPUT_ID,
+        BIN_SLIDING_LID_CUTOUT_RADIUS_INPUT_ID,
+        BIN_SLIDING_LID_CUTOUT_OFFSET_X_INPUT_ID,
+        BIN_SLIDING_LID_CUTOUT_OFFSET_Y_INPUT_ID,
+    ]:
+        commandUIState.getInput(inputId).isEnabled = cutoutOn
 
     generateScoop: bool = commandUIState.getState(BIN_HAS_SCOOP_INPUT_ID)
     commandUIState.getInput(BIN_SCOOP_MAX_RADIUS_INPUT_ID).isEnabled = generateScoop and not shaped
@@ -1355,6 +1631,9 @@ def configChoices() -> dict[str, configJson.Choice]:
         'labelStyle': configJson.Choice(labelGenerator.LABEL_STYLES, DEFAULT_STATE.labelStyle),
         'lipType': configJson.Choice(LIP_TYPES, DEFAULT_STATE.lipType),
         'placement': configJson.Choice(binBuilder.PLACEMENT_OPTIONS, DEFAULT_STATE.placement),
+        'slidingLidOutput': configJson.Choice(SLIDING_LID_OUTPUTS, DEFAULT_STATE.slidingLidOutput),
+        'slidingLidSideLipStyle': configJson.Choice(SIDE_LIP_STYLES, DEFAULT_STATE.slidingLidSideLipStyle),
+        'slidingLidPullStyle': configJson.Choice(PULL_STYLES, DEFAULT_STATE.slidingLidPullStyle),
     }
 
 def readConfig(text: str, source: str, isFromTag: bool = False) -> InputState | None:

@@ -16,6 +16,10 @@ MM_FIELDS = {
         'baseWidth', 'baseLength', 'heightUnit', 'xyClearance', 'wallThickness', 'screwHoleDiameter',
         'magnetCutoutDiameter', 'magnetCutoutDepth', 'scoopMaxRadius', 'tabWidth', 'tabTopOffset', 'creaseDepth',
         'recessDepth',
+        'slidingLidHeadroom', 'slidingLidThickness', 'slidingLidMinWallThickness', 'slidingLidMinSupport',
+        'slidingLidClearance', 'slidingLidLipClearance', 'slidingLidFrontSupportWidth',
+        'slidingLidCutoutWidth', 'slidingLidCutoutLength', 'slidingLidCutoutRadius',
+        'slidingLidCutoutOffsetX', 'slidingLidCutoutOffsetY',
     },
     GENERATOR_BASEPLATE: {
         'baseWidth', 'baseLength', 'xyClearance', 'magnetSocketSize', 'magnetSocketDepth', 'screwHoleSize',
@@ -25,7 +29,7 @@ MM_FIELDS = {
     },
 }
 DEGREE_FIELDS = {
-    GENERATOR_BIN: {'tabOverhangAngle', 'tabTopAngle'},
+    GENERATOR_BIN: {'tabOverhangAngle', 'tabTopAngle', 'slidingLidLipAngle'},
     GENERATOR_BASEPLATE: set(),
 }
 # lists of cells, JSON has no tuples
@@ -65,6 +69,29 @@ ADDED_FIELDS = {
         'tabTopOffset': 0.5,
         # solid bins were filled
         'recessDepth': 0.0,
+        # sliding lid defaults for bins built before sliding lid support
+        'hasSlidingLid': False,
+        'slidingLidOutput': 'Bin and lid (closed)',
+        'slidingLidSideLipStyle': 'Rounded',
+        'slidingLidLipOnLid': False,
+        'slidingLidFullHeightChamfer': False,
+        'slidingLidPullStyle': 'None',
+        'slidingLidHeadroom': 0.0,
+        'slidingLidThickness': 0.0,
+        'slidingLidMinWallThickness': 0.0,
+        'slidingLidMinSupport': 0.0,
+        'slidingLidClearance': 0.2,
+        'slidingLidLipClearance': 0.2,
+        'slidingLidLipAngle': 90.0,
+        'slidingLidFrontSupportEnabled': True,
+        'slidingLidFrontSupportWidth': 3.5,
+        'slidingLidNubsEnabled': True,
+        'slidingLidCutoutEnabled': False,
+        'slidingLidCutoutWidth': 20.0,
+        'slidingLidCutoutLength': 20.0,
+        'slidingLidCutoutRadius': 0.0,
+        'slidingLidCutoutOffsetX': 0.0,
+        'slidingLidCutoutOffsetY': 0.0,
     },
     GENERATOR_BASEPLATE: {},
 }

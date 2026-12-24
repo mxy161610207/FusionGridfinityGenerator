@@ -51,6 +51,7 @@ Skeletonized baseplates can have holes between them for a screw or a glued in pi
   - lip for stackability, light or full as the original Gridfinity profile, its top trimmed flat or left sharp, with optional notches preventing stacked bins from sliding, or a straight wall
   - long walls of tall hollow and shelled bins can be folded in along creases, origami style, greatly increasing stiffness
   - base or body can be generated on their own, to combine them with an existing model
+- **Sliding lid** internal dovetail track and matching printable lid for hollow and shelled rectangular bins, with configurable lip transition, pull recess, clearance, anti-sag front shelf, detent nubs, and optional lid window
 - **Compartments** in a uniform layout, or an easy to use configurator for more complex, irregular ones
 - **Scoop** along the bin width, with an adjustable max radius
 - **Label tab**
@@ -86,6 +87,42 @@ Hollow bin | Shelled bin | Solid bin
 The lip adds a stacking interface to the top of the bin. By default the **light** lip profile is used, it retains the same contact geometry but reduces lip thickness. The **full** option follows the original Gridfinity profile, which has two steps following the full base profile. **Trim lip top** cuts the top of the lip flat, it does not change stacking height but helps with printing consistency, as depending on slicer parameters the resulting bins could differ by 1-2 layers when the lip is modelled with a sharp top.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="documentation/assets/gif/bin-lip-dark.gif"><img src="documentation/assets/gif/bin-lip-light.gif" alt="Switching the lip type to full and unchecking the lip top trim, with the bin cut through its middle for each"></picture>
+
+#### Sliding lid
+
+Enable **Sliding lid track** to add an internal dovetail track and matching printable lid to hollow or shelled rectangular bins (works with both **Light** and **Full** stacking lips). Sliding-lid bins are named `Gridfinity sliding-lid-bin <L>x<W>x<H>` and lids are named `Gridfinity sliding-lid <L>x<W>`. Full details are in [Bin generator options — Sliding lid](documentation/wiki/Bin-generator-options.md#sliding-lid).
+
+- **Printing & compatibility notes:**
+  - Supports both **Light** and **Full** stacking lips with a flush inner track transition (no step or V-notch).
+  - Default **Track clearance** (`0.20 mm` per side) is tuned for smooth PETG sliding over the `0.50 mm` **Detent nubs**.
+  - Built-in `0.80 mm` minimum stacking clearance above the closed lid (adjustable via **Lid drop offset**).
+  - **Front support shelf** adds a `60°` support-free anti-sag ledge at the front opening so the lid stays level when closed.
+  - Compartments and label tabs automatically lower below the track rail, and wall creases are disabled automatically when a sliding lid is enabled.
+
+| Parameter (UI Label) | Config Key | Default / Options | Description |
+| --- | --- | --- | --- |
+| **Sliding lid track** | `hasSlidingLid` | `False` | Enables the internal dovetail sliding lid track on hollow or shelled rectangular bins and generates the matching lid. |
+| **Output** | `slidingLidOutput` | `Bin and lid (closed)` (`Bin and lid (closed)`, `Bin and lid (side by side)`, `Bin only`, `Lid only`) | Controls which bodies are generated and their placement (`side by side` lays the lid flat on the print bed next to the bin). |
+| **Side lip end style** | `slidingLidSideLipStyle` | `Rounded` (`Rounded`, `Chamfer`) | Controls how the front ends of the left and right stacking lips terminate at the sliding opening: smooth rounded arc or straight chamfer. |
+| **Lip on lid** | `slidingLidLipOnLid` | `False` *(when `Chamfer`)* | Moves the front stacking lip onto the sliding lid with a matching mitered seam so all four sides remain stackable when closed. |
+| **Lip seam gap** | `slidingLidLipClearance` | `0.20 mm` *(range `0.0–1.0 mm`, when `Chamfer` + `Lip on lid`)* | Clearance gap along the front miter seam between the lid's integrated front lip and the bin's side lips. |
+| **Chamfer angle** | `slidingLidLipAngle` | `90 deg` *(range `45°–90°`, when `Chamfer`)* | Angle of the side lip cut / miter from horizontal (`45°` classic chamfer, `60°` reduced print overhang, `90°` vertical square cut). |
+| **Full-height chamfer** | `slidingLidFullHeightChamfer` | `False` *(when `Chamfer`)* | Cuts the side lip in one continuous straight line from track bottom to lip top; unticked keeps a vertical segment along the lid thickness. |
+| **Lid pull style** | `slidingLidPullStyle` | `None` (`None`, `Finger recess`, `Center round recess`) | Adds a grip recess to the top of the lid: none, a front oblong finger recess, or a centered blind round recess (`Ø15 mm × 1.2 mm`, filleted floor, 0.2 mm chamfered top rim). |
+| **Lid drop offset** | `slidingLidHeadroom` | `0.00 mm` *(≥ `0.0 mm`)* | Extra vertical drop added below the built-in `0.80 mm` minimum stacking clearance (`actual gap = 0.80 mm + offset`; e.g., `0 mm` → `0.80 mm`, `1 mm` → `1.80 mm`). |
+| **Lid thickness (0 = auto)** | `slidingLidThickness` | `0.00 mm` *(auto `2 × wall`)* | Total thickness of the sliding lid (`0` auto-scales to `2 × wall thickness`, e.g. `2.40 mm` for `1.2 mm` walls). |
+| **Min wall thickness (0 = auto)** | `slidingLidMinWallThickness` | `0.00 mm` *(auto `max(0.90 mm, 0.75 × wall)`)* | Minimum remaining outer wall beside the sliding groove (`0` ensures ≥ `0.90 mm` for clean 2-perimeter `0.4 mm` FDM printing). |
+| **Min support ledge (0 = auto)** | `slidingLidMinSupport` | `0.00 mm` *(auto `0.5 × lid thickness`)* | Width of the lower internal rail supporting the sliding lid (`0` auto-scales to half of the lid thickness). |
+| **Track clearance** | `slidingLidClearance` | `0.20 mm` *(range `0.0–1.5 mm`)* | Per-side clearance between the lid dovetail edges and the bin track groove (smaller = tighter friction; `0.20 mm` tuned for smooth PETG sliding over detent nubs). |
+| **Front support shelf** | `slidingLidFrontSupportEnabled` | `True` | Adds an internal `60°` support-free anti-sag ledge at the front opening so the lid stays level and never dips when pushed closed. |
+| **Front support width** | `slidingLidFrontSupportWidth` | `3.50 mm` *(range `0.5–15.0 mm`, when `Front support shelf` is on)* | Width of the front internal `60°` anti-sag support shelf beneath the lid track. |
+| **Detent nubs** | `slidingLidNubsEnabled` | `True` | Adds `0.50 mm` side retention nubs near the back of the track (and matching lid notches) for a tactile closed detent. |
+| **Lid window** | `slidingLidCutoutEnabled` | `False` | Cuts a rounded rectangular through-opening in the lid (for viewing contents or dispensing items). |
+| **Cutout width (0 = auto)** | `slidingLidCutoutWidth` | `20.00 mm` *(when `Lid window` is on)* | Width of the lid through-window (`0` uses `0.5 × lid width`). |
+| **Cutout length (0 = auto)** | `slidingLidCutoutLength` | `20.00 mm` *(when `Lid window` is on)* | Length of the lid through-window (`0` uses `1/6 × lid length`). |
+| **Cutout corner radius (0 = auto)** | `slidingLidCutoutRadius` | `0.00 mm` *(when `Lid window` is on)* | Corner radius of the lid through-window (`0` uses `0.25 × min(width, length)`). |
+| **Cutout X offset** | `slidingLidCutoutOffsetX` | `0.00 mm` *(when `Lid window` is on)* | Horizontal shift of the lid window center from the lid center (clamped safely inside the flat top area). |
+| **Cutout Y offset** | `slidingLidCutoutOffsetY` | `0.00 mm` *(when `Lid window` is on)* | Front/back shift of the lid window center from the lid visual center (clamped safely inside the flat top area). |
 
 #### Creased walls for stiffer bins
 

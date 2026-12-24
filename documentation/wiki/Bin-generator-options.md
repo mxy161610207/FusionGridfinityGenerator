@@ -195,6 +195,135 @@ Default: <!-- default:wall_crease_min_height -->
 
 The lowest bin that gets creases, in height units.
 
+# Sliding lid
+
+Adds an internal dovetail sliding lid track and a matching printable lid to **Hollow** and **Shelled** rectangular bins (compatible with both **Light** and **Full** stacking lips). When enabled, compartments and label tabs are automatically lowered to clear the lid track and support rail, and wall creases are disabled. Generated sliding-lid bins are named `Gridfinity sliding-lid-bin <L>x<W>x<H>` and lids are named `Gridfinity sliding-lid <L>x<W>`.
+
+## Sliding lid track
+Default: <!-- default:bin_has_sliding_lid -->
+
+Enables the internal dovetail track along the left, right and back walls, with a front opening so the lid slides in and out horizontally.
+
+## Output
+Default: <!-- default:bin_sliding_lid_output -->
+
+Which bodies are generated and how they are placed:
+- **Bin and lid (closed)** places the lid seated inside the bin track, ready to inspect clearance and fit.
+- **Bin and lid (side by side)** lays the lid flat on the print bed next to the bin, ready for slicing.
+- **Bin only** generates only the bin with its internal track.
+- **Lid only** generates only the standalone lid laid flat on the XY plane.
+
+## Side lip end style
+Default: <!-- default:bin_sliding_lid_side_lip_style -->
+
+How the front ends of the left and right stacking lips terminate where the lid slides out:
+- **Rounded** ends each side lip with a smooth rounded arc.
+- **Chamfer** cuts each side lip at a configurable angle from horizontal and unlocks the options below.
+
+### Lip on lid
+Default: <!-- default:bin_sliding_lid_lip_on_lid -->
+
+Active when **Side lip end style** is **Chamfer**. Moves the front stacking lip onto the sliding lid with a matching mitered seam so all four sides remain stackable when the lid is closed.
+
+### Lip seam gap
+Default: <!-- default:bin_sliding_lid_lip_clearance -->
+
+Active when **Side lip end style** is **Chamfer** and **Lip on lid** is enabled. Leaves a small clearance gap along the front seam between the lid's integrated lip and the bin's side lips.
+
+### Chamfer angle
+Default: <!-- default:bin_sliding_lid_lip_angle -->
+
+Active when **Side lip end style** is **Chamfer**. Sets the cut or miter angle from horizontal, from 45° to 90° (`45°` classic chamfer, `60°` reduced print overhang, `90°` vertical square cut).
+
+### Full-height chamfer
+Default: <!-- default:bin_sliding_lid_full_height_chamfer -->
+
+Active when **Side lip end style** is **Chamfer**. Runs the chamfer in one continuous straight line from the track bottom to the lip top. Unticked keeps a vertical segment along the lid thickness before sloping across the lip height.
+
+## Lid pull style
+Default: <!-- default:bin_sliding_lid_pull_style -->
+
+Grip recess cut into the top face of the lid:
+- **None** leaves the top surface flat.
+- **Finger recess** adds an oblong recess near the front edge of the lid.
+- **Center round recess** adds a centered blind round recess (`Ø15 mm × 1.2 mm`, smaller bins clamp automatically) with a filleted floor and a `0.2 mm × 45°` chamfered top rim.
+
+## Lid drop offset
+Default: <!-- default:bin_sliding_lid_headroom -->
+
+Extra vertical drop added below the built-in `0.8 mm` minimum stacking clearance between the closed lid top and the bin body top (lip base):
+
+```
+(actual stacking clearance, mm) = 0.8 + (lid drop offset, mm)
+```
+
+For example, `0.00 mm` leaves `0.8 mm` of clearance and `1.00 mm` leaves `1.8 mm`.
+
+## Lid thickness (0 = auto)
+Default: <!-- default:bin_sliding_lid_thickness -->
+
+Thickness of the sliding lid. `0` scales automatically to `2 × wall thickness` (for example, `2.4 mm` with the default `1.2 mm` wall).
+
+## Min wall thickness (0 = auto)
+Default: <!-- default:bin_sliding_lid_min_wall -->
+
+Minimum outer wall thickness remaining beside the sliding groove. `0` uses `max(0.9 mm, 0.75 × wall thickness)` so a `0.4 mm` nozzle prints clean 2-perimeter walls beside the track.
+
+## Min support ledge (0 = auto)
+Default: <!-- default:bin_sliding_lid_min_support -->
+
+Width of the lower internal rail supporting the sliding lid. `0` scales automatically to `0.5 × lid thickness`.
+
+## Track clearance
+Default: <!-- default:bin_sliding_lid_clearance -->
+
+Per-side clearance between the dovetail edges of the lid and the bin groove. Smaller values give a tighter friction fit; the default `0.20 mm` is tuned for smooth PETG sliding over the detent nubs.
+
+## Front support shelf
+Default: <!-- default:bin_sliding_lid_front_support_enabled -->
+
+Adds an internal `60°` support-free anti-sag ledge across the front opening beneath the lid track so the front edge of the lid stays level when pushed closed.
+
+### Front support width
+Default: <!-- default:bin_sliding_lid_front_support_width -->
+
+Width of the front internal anti-sag support shelf when **Front support shelf** is enabled.
+
+## Detent nubs
+Default: <!-- default:bin_sliding_lid_nubs_enabled -->
+
+Adds `0.5 mm` side retention nubs near the back of the bin track and matching notches on the lid edges for a tactile closed detent.
+
+## Lid window
+Default: <!-- default:bin_sliding_lid_cutout_enabled -->
+
+Cuts a rounded rectangular through-opening in the lid for viewing contents or dispensing items.
+
+### Cutout width (0 = auto)
+Default: <!-- default:bin_sliding_lid_cutout_width -->
+
+Width of the through-window. `0` uses half of the lid width.
+
+### Cutout length (0 = auto)
+Default: <!-- default:bin_sliding_lid_cutout_length -->
+
+Length of the through-window. `0` uses one sixth of the lid length.
+
+### Cutout corner radius (0 = auto)
+Default: <!-- default:bin_sliding_lid_cutout_radius -->
+
+Corner radius of the through-window. `0` uses one quarter of the shorter cutout side.
+
+### Cutout X offset
+Default: <!-- default:bin_sliding_lid_cutout_offset_x -->
+
+Horizontal offset of the window center from the center of the lid, clamped safely inside the flat top area.
+
+### Cutout Y offset
+Default: <!-- default:bin_sliding_lid_cutout_offset_y -->
+
+Front/back offset of the window center from the visual center of the lid, clamped safely inside the flat top area.
+
 # Bin compartments
 
 Splits the bin into compartments, a uniform grid, or merged cells for compartments of different sizes.

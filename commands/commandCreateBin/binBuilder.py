@@ -24,9 +24,26 @@ from ...lib.gridfinityUtils import binGrid
 from ...lib.gridfinityUtils import wallCreases
 from ...lib.gridfinityUtils.wallCreaseGenerator import createCreaseFolds
 from ...lib.gridfinityUtils.binBodyGeneratorInput import BinBodyGeneratorInput, BinBodyCompartmentDefinition
-from ...lib.gridfinityUtils.binBodyLipGeneratorInput import LIP_TYPE_FULL, lipTopTrimHeight, hasLipBottomChamfer, recessWallThickness, recessDepth
+from ...lib.gridfinityUtils.binBodyLipGeneratorInput import LIP_TYPE_FULL, lipTopTrimHeight, hasLipBottomChamfer, lightLipInnerInset, recessWallThickness, recessDepth
 from ...lib.gridfinityUtils.binBodyTabGeneratorInput import BinBodyTabGeneratorInput
 from ...lib.gridfinityUtils.binBodyTabGenerator import createGridfinityBinBodyTab, createTabHollowCuts, TabCavity, TabWallOpenings
+from ...lib.gridfinityUtils.binSlidingLidGeneratorInput import (
+    BinSlidingLidGeneratorInput,
+    SLIDING_LID_DEFAULT_NUB_SIZE,
+    SLIDING_LID_OUTPUT_BIN_ONLY,
+    SLIDING_LID_OUTPUT_LID_ONLY,
+    SLIDING_LID_OUTPUT_SIDE_BY_SIDE,
+    effectiveMinSupport,
+    effectiveMinWall,
+    slidingLidRequiredTabOffset,
+    slidingLidTotalDrop,
+)
+from ...lib.gridfinityUtils.binSlidingLidGenerator import (
+    createSlidingLidBody,
+    createSlidingLidCavity,
+    createSlidingLidFrontSupport,
+    createSlidingLidSupport,
+)
 from ...lib.ui.unsupportedDesignTypeException import UnsupportedDesignTypeException
 from .inputState import InputState
 
@@ -74,8 +91,19 @@ PLACEMENT_AUTO = 'Snap to free spot'
 PLACEMENT_CENTER = 'Center on origin'
 PLACEMENT_OPTIONS = [PLACEMENT_AUTO, PLACEMENT_CENTER]
 
+def isSlidingLidActive(state: InputState) -> bool:
+    return state.hasSlidingLid and state.generateBody and state.binType != BIN_TYPE_SOLID and not isShaped(state)
+
+def lidDisplayName(state: InputState) -> str:
+    return 'Gridfinity sliding-lid {}x{}'.format(
+        binGrid.formatSize(state.binLength),
+        binGrid.formatSize(state.binWidth),
+    )
+
 def binDisplayName(state: InputState) -> str:
-    return 'Gridfinity bin {}x{}x{}{}'.format(
+    prefix = 'Gridfinity sliding-lid-bin' if isSlidingLidActive(state) else 'Gridfinity bin'
+    return '{} {}x{}x{}{}'.format(
+        prefix,
         binGrid.formatSize(state.binLength),
         binGrid.formatSize(state.binWidth),
         int(state.binHeight),
@@ -132,7 +160,7 @@ def creaseLayout(state: InputState) -> list[tuple[wallCreases.WallSide, int]]:
     Creased walls of the bin with their panel count, none when it gets no creases. A creased bin has a single compartment and a solid label tab,
     the folds would run into dividers and tab hollows
     """
-    if not state.generateBody or not state.hasCreases:
+    if not state.generateBody or not state.hasCreases or state.hasSlidingLid:
         return []
     if state.binType not in [BIN_TYPE_HOLLOW, BIN_TYPE_SHELLED]:
         return []
@@ -210,6 +238,8 @@ def buildBin(
     # a custom shape leaving cells out, without lip, scoop and tab for now. It's drawn in feet, its outline may be in half cells
     cells = shapeCells(state)
     shaped = isShaped(state)
+    hasSlidingLid = isSlidingLidActive(state)
+    isLidOnly = hasSlidingLid and state.slidingLidOutput == SLIDING_LID_OUTPUT_LID_ONLY
     outline = outlineCells(state)
     cellsPerFoot = outlineCellsPerFoot(state)
     # the bin size in feet, half ones in a half grid, the feet grid cells are as much smaller
@@ -226,13 +256,15 @@ def buildBin(
 
     xyClearance = state.xyClearance
     binName = binDisplayName(state)
+    lidName = lidDisplayName(state)
+    displayName = lidName if isLidOnly else binName
 
     # the marker is before the features after a bin rebuilt in place, at the end otherwise
     originalTimelinePosition = des.timeline.markerPosition
     if des.designIntent == adsk.fusion.DesignIntentTypes.HybridDesignIntentType:
         # create new component, only allowed in hybrid intent type
         newCmpOcc = adsk.fusion.Occurrences.cast(root.occurrences).addNewComponent(occurrenceTransform or adsk.core.Matrix3D.create())
-        newCmpOcc.component.name = binName
+        newCmpOcc.component.name = displayName
         newCmpOcc.activate()
         gridfinityBinComponent: adsk.fusion.Component = newCmpOcc.component
     else:
@@ -306,7 +338,7 @@ def buildBin(
         outlineGrid.baseLength = baseLength / gridDivisions(state)
 
     baseBodies: list[adsk.fusion.BRepBody]
-    if state.generateBase:
+    if state.generateBase and not isLidOnly:
         baseBodies = createFootGrid(
             baseGeneratorInput,
             columns,
@@ -334,7 +366,13 @@ def buildBin(
     binBodyInput.binCornerFilletRadius = const.BIN_CORNER_FILLET_RADIUS - xyClearance
     # a shaped hollow bin gets its cavity once trimmed to the shape
     binBodyInput.isSolid = isSolid or isShelled or shaped
-    binBodyInput.hasLipBottomChamfer = hasLipBottomChamfer(isSolid, state.lipType)
+    slidingSupportInset = (
+        effectiveMinWall(state.wallThickness, state.slidingLidMinWallThickness)
+        + effectiveMinSupport(state.wallThickness, state.slidingLidThickness, state.slidingLidMinSupport)
+    ) if hasSlidingLid else 0.0
+    binBodyInput.hasLipBottomChamfer = hasLipBottomChamfer(isSolid, state.lipType) and not (
+        hasSlidingLid and slidingSupportInset >= lightLipInnerInset(xyClearance) - 0.002
+    )
     binBodyInput.wallThickness = state.wallThickness
     binBodyInput.hasScoop = state.hasScoop and isHollow and not shaped
     binBodyInput.scoopMaxRadius = state.scoopMaxRadius
@@ -347,7 +385,20 @@ def buildBin(
     binBodyInput.isTabHollow = state.isTabHollow and len(creases) == 0
     binBodyInput.isTabOpenThroughSides = state.isTabOpenThroughSides
     binBodyInput.tabTopAngle = state.tabTopAngle
-    binBodyInput.tabTopOffset = state.tabTopOffset
+    binBodyInput.tabTopOffset = (
+        max(
+            state.tabTopOffset,
+            slidingLidRequiredTabOffset(
+                state.wallThickness,
+                state.slidingLidHeadroom,
+                state.slidingLidThickness,
+                state.slidingLidMinWallThickness,
+                state.slidingLidMinSupport,
+            ),
+        )
+        if hasSlidingLid
+        else state.tabTopOffset
+    )
     binBodyInput.labelStyle = state.labelStyle
     binBodyInput.isLabelBold = state.isLabelBold
     binBodyInput.compartmentsByX = compartmentsX
@@ -366,9 +417,9 @@ def buildBin(
             compartment.depth = item['depth'] / 10
         binBodyInput.compartments.append(compartment)
 
-    binBody: adsk.fusion.BRepBody
+    binBody: adsk.fusion.BRepBody = None
 
-    if state.generateBody:
+    if state.generateBody and not isLidOnly:
         binBodyInput.binHeight = Dim.parameter(tagged(parameterUtils.addUnitlessParameter(
             des,
             parameterUtils.parameterName(binParameterPrefix, BIN_HEIGHT_PARAMETER),
@@ -410,18 +461,18 @@ def buildBin(
     combineFeatures = gridfinityBinComponent.features.combineFeatures
 
     # merge everything before the clearance cut, so the cut only has to reference the bin body
-    if state.generateBody and state.generateBase:
+    if state.generateBody and state.generateBase and not isLidOnly:
         toolBodies = commonUtils.objectCollectionFromList(baseBodies)
         combineFeatureInput = combineFeatures.createInput(binBody, toolBodies)
         combineFeatures.add(combineFeatureInput).name = 'Bin body and feet join'
         binBody.name = binName
 
     # feet only touch each other along edges, so without a body they stay separate
-    clearanceBodies = [binBody] if state.generateBody else baseBodies
-    if shaped and (state.generateBody or state.generateBase):
+    clearanceBodies = [binBody] if (state.generateBody and not isLidOnly) else (baseBodies if (state.generateBase and not isLidOnly) else [])
+    if shaped and (state.generateBody or state.generateBase) and not isLidOnly:
         # the body is built over the whole grid, the outline trims it down to the shape
         cutOutsideShape(outline, outlineGrid, clearanceBodies, gridfinityBinComponent, name='Outer clearance trim')
-    elif state.generateBase:
+    elif state.generateBase and not isLidOnly:
         # the body is built inside the clearance already, alone it has nothing to trim
         cutBaseClearance(
             baseGeneratorInput,
@@ -431,7 +482,7 @@ def buildBin(
             gridfinityBinComponent,
         )
 
-    if state.generateBody and state.generateBase:
+    if state.generateBody and state.generateBase and not isLidOnly:
         # curve up the gaps between feet along the walls instead of leaving flat overhangs,
         # shaped bins need them at the inner corners too, the shell follows the pockets cut before it
         if shaped:
@@ -499,7 +550,7 @@ def buildBin(
         outerFolds = createCreaseFolds(creases, outlineGrid, xyClearance, creaseDepth, creaseBottomZ, creaseTopZ, gridfinityBinComponent, name='Wall crease')
         combineUtils.cutBody(binBody, commonUtils.objectCollectionFromList(outerFolds), gridfinityBinComponent, name='Wall creases cut')
 
-    if isShelled and state.generateBody:
+    if isShelled and state.generateBody and not isLidOnly:
         # the body already stands the xy clearance in from the cell border, so the walls take the full thickness
         # face.boundingBox.maxPoint.z ~ face.boundingBox.minPoint.z => face horizontal
         # largest horizontal face
@@ -627,23 +678,104 @@ def buildBin(
                     name='Label',
                 )
 
+    lidBody: adsk.fusion.BRepBody | None = None
+    if hasSlidingLid:
+        slidingLidInput = BinSlidingLidGeneratorInput(
+            baseWidth=gridWidth,
+            baseLength=gridLength,
+            binWidth=columns,
+            binLength=rows,
+            xyClearance=xyClearance,
+            wallThickness=state.wallThickness,
+            binCornerFilletRadius=binBodyInput.binCornerFilletRadius,
+            bodyTopZ=binBodyTopHeight(binBodyInput),
+            hasLip=state.hasLip,
+            hasLipNotches=state.hasLipNotches,
+            lipType=state.lipType,
+            isLipTopTrimmed=state.isLipTopTrimmed,
+            lipTopTrimHeight=binBodyInput.lipTopTrimHeight,
+            headroom=state.slidingLidHeadroom,
+            lidThickness=state.slidingLidThickness,
+            minWallThickness=state.slidingLidMinWallThickness,
+            minSupport=state.slidingLidMinSupport,
+            clearance=state.slidingLidClearance,
+            lipClearance=state.slidingLidLipClearance,
+            lipAngle=state.slidingLidLipAngle,
+            lipOnLid=state.slidingLidLipOnLid,
+            fullHeightChamfer=state.slidingLidFullHeightChamfer,
+            frontSupportWidth=state.slidingLidFrontSupportWidth if state.slidingLidFrontSupportEnabled else 0.0,
+            nubSize=SLIDING_LID_DEFAULT_NUB_SIZE if state.slidingLidNubsEnabled else 0.0,
+            sideLipStyle=state.slidingLidSideLipStyle,
+            pullStyle=state.slidingLidPullStyle,
+            cutoutEnabled=state.slidingLidCutoutEnabled,
+            cutoutWidth=state.slidingLidCutoutWidth,
+            cutoutLength=state.slidingLidCutoutLength,
+            cutoutRadius=state.slidingLidCutoutRadius,
+            cutoutOffsetX=state.slidingLidCutoutOffsetX,
+            cutoutOffsetY=state.slidingLidCutoutOffsetY,
+        )
+        if not isLidOnly:
+            supportBody = createSlidingLidSupport(slidingLidInput, gridfinityBinComponent)
+            frontSupportBody = createSlidingLidFrontSupport(slidingLidInput, gridfinityBinComponent)
+            supportParts = [b for b in (supportBody, frontSupportBody) if b is not None]
+            if supportParts:
+                combineUtils.joinBodies(
+                    binBody,
+                    commonUtils.objectCollectionFromList(supportParts),
+                    gridfinityBinComponent,
+                    name='Sliding lid support join',
+                )
+            cavityBodies = createSlidingLidCavity(slidingLidInput, gridfinityBinComponent)
+            if len(cavityBodies) > 0:
+                combineUtils.cutBody(
+                    binBody,
+                    commonUtils.objectCollectionFromList(cavityBodies),
+                    gridfinityBinComponent,
+                    name='Sliding lid groove cut',
+                )
+        if state.slidingLidOutput != SLIDING_LID_OUTPUT_BIN_ONLY:
+            lidBody = createSlidingLidBody(
+                slidingLidInput,
+                gridfinityBinComponent,
+                flatAtZ=0.0 if isLidOnly else None,
+            )
+            lidBody.name = lidName
+            if state.slidingLidOutput == SLIDING_LID_OUTPUT_SIDE_BY_SIDE:
+                bodyOuterW = gridWidth.value * columns - xyClearance * 2.0
+                zpoint = binBodyTopHeight(binBodyInput).value - slidingLidTotalDrop(
+                    state.wallThickness, state.slidingLidHeadroom, state.slidingLidThickness
+                )
+                bedZ = -const.BIN_BASE_HEIGHT if state.generateBase else 0.0
+                moveTransform = adsk.core.Matrix3D.create()
+                moveTransform.translation = adsk.core.Vector3D.create(bodyOuterW + 1.0, 0.0, bedZ - zpoint)
+                moveInput = features.moveFeatures.createInput2(commonUtils.objectCollectionFromList([lidBody]))
+                moveInput.defineAsFreeMove(moveTransform)
+                features.moveFeatures.add(moveInput).name = 'Sliding lid side by side move'
+
     generatedBodies: list[adsk.fusion.BRepBody] = []
-    if state.generateBody or state.generateBase:
+    if state.generateBody and not isLidOnly and binBody is not None:
+        binBody.name = binName
+    if isLidOnly and lidBody is not None:
+        generatedBodies = [lidBody]
+    elif state.generateBody or state.generateBase:
         generatedBodies = [binBody] if state.generateBody else baseBodies
+        if lidBody is not None:
+            generatedBodies = generatedBodies + [lidBody]
+    if len(generatedBodies) > 0:
         if binPlacement != (0, 0):
             placementUtils.moveBodies(generatedBodies, *binPlacement, gridfinityBinComponent, name=BIN_PLACEMENT_FEATURE)
         # mark generated geometry so later bins can tell it apart from the rest of the design,
         # with the settings it was generated with to show later
         for body in generatedBodies:
-            tagUtils.tagBody(body, tagUtils.TAG_BIN, settings, binParameters, configJson.stateToJson(configJson.GENERATOR_BIN, state), binParameterPrefix, binName, body.name)
+            tagUtils.tagBody(body, tagUtils.TAG_BIN, settings, binParameters, configJson.stateToJson(configJson.GENERATOR_BIN, state), binParameterPrefix, displayName, body.name)
         # the letters of outline labels in their own color, as a slicer can print them, see labelFaces
-        if state.generateBody and state.labelStyle == labelGenerator.LABEL_STYLE_OUTLINE:
+        if state.generateBody and not isLidOnly and state.labelStyle == labelGenerator.LABEL_STYLE_OUTLINE:
             try:
                 labelFaces.paintLetterFaces(des, binBody)
             except Exception as err:
                 commonUtils.debugLog(f'{LOG_PREFIX} label letters not colored, {err}')
 
-    if state.generateBase and state.hasJointOrigins:
+    if state.generateBase and state.hasJointOrigins and not isLidOnly:
         # last, after the placement, joint origins sit on sketches which don't follow body moves
         centers = footCenters(
             gridWidth,
@@ -662,7 +794,7 @@ def buildBin(
 
     # group features in timeline
     binGroup = des.timeline.timelineGroups.add(originalTimelinePosition, des.timeline.markerPosition - 1)
-    binGroup.name = binName
+    binGroup.name = displayName
     return generatedBodies
 
 def rebuildBin(

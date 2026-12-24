@@ -76,3 +76,27 @@ class InputState:
     creaseMinLength: float
     creaseMaxPanelLength: float
     creaseMinHeight: float
+
+    # sliding lid, lengths in cm (0 = auto where supported), see binSlidingLidGeneratorInput
+    hasSlidingLid: bool
+    slidingLidOutput: str
+    slidingLidSideLipStyle: str
+    slidingLidLipOnLid: bool
+    slidingLidFullHeightChamfer: bool
+    slidingLidPullStyle: str
+    slidingLidHeadroom: float
+    slidingLidThickness: float
+    slidingLidMinWallThickness: float
+    slidingLidMinSupport: float
+    slidingLidClearance: float
+    slidingLidLipClearance: float
+    slidingLidLipAngle: float
+    slidingLidFrontSupportEnabled: bool
+    slidingLidFrontSupportWidth: float
+    slidingLidNubsEnabled: bool
+    slidingLidCutoutEnabled: bool
+    slidingLidCutoutWidth: float
+    slidingLidCutoutLength: float
+    slidingLidCutoutRadius: float
+    slidingLidCutoutOffsetX: float
+    slidingLidCutoutOffsetY: float

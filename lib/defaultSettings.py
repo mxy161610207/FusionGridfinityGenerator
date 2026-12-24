@@ -60,6 +60,29 @@ BIN = {
     'creaseMaxPanelLength': 4.75,
     # in height units, 70 mm with 7 mm units
     'creaseMinHeight': 10,
+    # sliding lid, see binSlidingLidGenerator
+    'hasSlidingLid': False,
+    'slidingLidOutput': 'Bin and lid (closed)',
+    'slidingLidSideLipStyle': 'Rounded',
+    'slidingLidLipOnLid': False,
+    'slidingLidFullHeightChamfer': False,
+    'slidingLidPullStyle': 'None',
+    'slidingLidHeadroom': 0.0,
+    'slidingLidThickness': 0.0,
+    'slidingLidMinWallThickness': 0.0,
+    'slidingLidMinSupport': 0.0,
+    'slidingLidClearance': 0.2,
+    'slidingLidLipClearance': 0.2,
+    'slidingLidLipAngle': 90.0,
+    'slidingLidFrontSupportEnabled': True,
+    'slidingLidFrontSupportWidth': 3.5,
+    'slidingLidNubsEnabled': True,
+    'slidingLidCutoutEnabled': False,
+    'slidingLidCutoutWidth': 20.0,
+    'slidingLidCutoutLength': 20.0,
+    'slidingLidCutoutRadius': 0.0,
+    'slidingLidCutoutOffsetX': 0.0,
+    'slidingLidCutoutOffsetY': 0.0,
 }
 
 BASEPLATE = {
