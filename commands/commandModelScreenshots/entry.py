@@ -508,9 +508,9 @@ def addSection(design: adsk.fusion.Design, bodies: list[adsk.fusion.BRepBody], s
     box = bodies[0].boundingBox.copy()
     for body in bodies[1:]:
         box.combine(body.boundingBox)
-    middle = (box.minPoint.asArray()[axis] + box.maxPoint.asArray()[axis]) / 2
+    position = section['offset'] / 10 if section.get('offset') is not None else (box.minPoint.asArray()[axis] + box.maxPoint.asArray()[axis]) / 2
     sections = design.analyses.sectionAnalyses
-    sectionInput = sections.createInput(plane, middle)
+    sectionInput = sections.createInput(plane, position)
     sectionInput.isHatchShown = False
     if color is not None:
         sectionInput.sectionColor = adsk.core.Color.create(int(color[1:3], 16), int(color[3:5], 16), int(color[5:7], 16), 255)

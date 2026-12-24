@@ -1,0 +1,33 @@
+{
+    "description": "Shared 1x2x3U short-side-opening sliding lid preset for GIFs",
+    "extends": "_bin.json",
+    "width": 1024,
+    "height": 1024,
+    "supersample": 2,
+    "view": {
+        "eye": [
+            115,
+            -75,
+            85
+        ],
+        "target": [
+            20.75,
+            41.75,
+            10
+        ],
+        "up": [
+            0,
+            0,
+            1
+        ]
+    },
+    "settings": {
+        "binWidth": 1,
+        "binLength": 2,
+        "binHeight": 3,
+        "binType": "Hollow",
+        "lipType": "Light",
+        "isLipTopTrimmed": true,
+        "hasSlidingLid": true
+    }
+}

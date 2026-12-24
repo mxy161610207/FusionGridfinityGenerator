@@ -255,6 +255,149 @@
             ],
             "loopWith": "bin-compartments-merging",
             "combine": true
+        },
+        {
+            "name": "bin-sliding-lid-output",
+            "frames": [
+                {
+                    "picture": "bin-sl-plain",
+                    "caption": "Sliding lid off"
+                },
+                {
+                    "picture": "bin-sl-closed",
+                    "caption": "Bin and lid (closed)"
+                },
+                {
+                    "picture": "bin-sl-side-by-side",
+                    "caption": "Bin and lid (side by side)"
+                },
+                {
+                    "picture": "bin-sl-bin-only",
+                    "caption": "Bin only"
+                },
+                {
+                    "picture": "bin-sl-lid-only",
+                    "caption": "Lid only"
+                }
+            ],
+            "loopWith": "bin-sliding-lid-output-dialog",
+            "fade": 200,
+            "combine": true
+        },
+        {
+            "name": "bin-sliding-lid-side-lip",
+            "frames": [
+                {
+                    "picture": "bin-sl-lip-rounded",
+                    "caption": "Rounded"
+                },
+                {
+                    "picture": "bin-sl-lip-chamfer-90",
+                    "caption": "Chamfer 90°"
+                },
+                {
+                    "picture": "bin-sl-lip-chamfer-45",
+                    "caption": "Chamfer 45°"
+                },
+                {
+                    "picture": "bin-sl-lip-chamfer-45-full",
+                    "caption": "45° full-height chamfer"
+                }
+            ],
+            "loopWith": "bin-sliding-lid-side-lip-dialog",
+            "combine": true
+        },
+        {
+            "name": "bin-sliding-lid-drop",
+            "frames": [
+                {
+                    "picture": "bin-sl-drop-0",
+                    "caption": "Offset 0.0 mm (0.8 mm gap)"
+                },
+                {
+                    "picture": "bin-sl-drop-15",
+                    "caption": "Offset 1.5 mm (2.3 mm gap)"
+                },
+                {
+                    "picture": "bin-sl-drop-30",
+                    "caption": "Offset 3.0 mm (3.8 mm gap)"
+                }
+            ],
+            "loopWith": "bin-sliding-lid-drop-dialog",
+            "combine": true
+        },
+        {
+            "name": "bin-sliding-lid-clearance",
+            "frames": [
+                {
+                    "picture": "bin-sl-clear-01",
+                    "caption": "0.10 mm per side"
+                },
+                {
+                    "picture": "bin-sl-clear-02",
+                    "caption": "0.20 mm per side"
+                },
+                {
+                    "picture": "bin-sl-clear-06",
+                    "caption": "0.60 mm per side"
+                }
+            ],
+            "loopWith": "bin-sliding-lid-clearance-dialog",
+            "combine": true
+        },
+        {
+            "name": "bin-sliding-lid-front-support",
+            "frames": [
+                {
+                    "picture": "bin-sl-fs-off",
+                    "caption": "Front support off"
+                },
+                {
+                    "picture": "bin-sl-fs-default",
+                    "caption": "3.5 mm front support"
+                },
+                {
+                    "picture": "bin-sl-fs-8mm",
+                    "caption": "8.0 mm front support"
+                }
+            ],
+            "loopWith": "bin-sliding-lid-front-support-dialog",
+            "combine": true
+        },
+        {
+            "name": "bin-sliding-lid-window",
+            "frames": [
+                {
+                    "picture": "bin-sl-win-off",
+                    "caption": "Window off"
+                },
+                {
+                    "picture": "bin-sl-win-default",
+                    "caption": "20×20 mm default"
+                },
+                {
+                    "picture": "bin-sl-win-width",
+                    "caption": "Width 26 mm"
+                },
+                {
+                    "picture": "bin-sl-win-size",
+                    "caption": "Length 36 mm"
+                },
+                {
+                    "picture": "bin-sl-win-radius",
+                    "caption": "Corner radius 2 mm"
+                },
+                {
+                    "picture": "bin-sl-win-offset-x",
+                    "caption": "X offset +4 mm"
+                },
+                {
+                    "picture": "bin-sl-win-offset",
+                    "caption": "Y offset -15 mm"
+                }
+            ],
+            "loopWith": "bin-sliding-lid-window-dialog",
+            "combine": true
         }
     ]
 }

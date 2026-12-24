@@ -1,0 +1,26 @@
+{
+    "description": "1x2x3U chamfer 45 full-height side lip end",
+    "extends": "_bin-sliding-lid.json",
+    "view": {
+        "eye": [
+            138,
+            -110,
+            92
+        ],
+        "target": [
+            20.75,
+            41.75,
+            9.0
+        ],
+        "up": [
+            0,
+            0,
+            1
+        ]
+    },
+    "settings": {
+        "slidingLidSideLipStyle": "Chamfer",
+        "slidingLidLipAngle": 45.0,
+        "slidingLidFullHeightChamfer": true
+    }
+}

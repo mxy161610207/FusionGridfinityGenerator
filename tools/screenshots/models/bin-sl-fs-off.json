@@ -1,0 +1,25 @@
+{
+    "description": "1x2x3U bin only, front support shelf off",
+    "extends": "_bin-sliding-lid.json",
+    "view": {
+        "eye": [
+            20.75,
+            70.0,
+            250.0
+        ],
+        "target": [
+            20.75,
+            41.75,
+            10.0
+        ],
+        "up": [
+            0,
+            1,
+            0
+        ]
+    },
+    "settings": {
+        "slidingLidOutput": "Bin only",
+        "slidingLidFrontSupportEnabled": false
+    }
+}

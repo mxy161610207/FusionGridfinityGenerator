@@ -1,0 +1,24 @@
+{
+    "description": "1x2x3U sliding lid side by side",
+    "extends": "_bin-sliding-lid.json",
+    "view": {
+        "eye": [
+            155,
+            -95,
+            110
+        ],
+        "target": [
+            45,
+            41.75,
+            8
+        ],
+        "up": [
+            0,
+            0,
+            1
+        ]
+    },
+    "settings": {
+        "slidingLidOutput": "Bin and lid (side by side)"
+    }
+}

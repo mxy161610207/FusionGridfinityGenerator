@@ -1,0 +1,25 @@
+{
+    "description": "1x2x3U pull style center round recess",
+    "extends": "_bin-sliding-lid.json",
+    "view": {
+        "eye": [
+            95,
+            -55,
+            105
+        ],
+        "target": [
+            20.75,
+            41.75,
+            14
+        ],
+        "up": [
+            0,
+            0,
+            1
+        ]
+    },
+    "settings": {
+        "slidingLidSideLipStyle": "Rounded",
+        "slidingLidPullStyle": "Center round recess"
+    }
+}

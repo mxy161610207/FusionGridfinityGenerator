@@ -1,0 +1,30 @@
+{
+    "description": "1x2x3U detent nubs on",
+    "extends": "_bin-sliding-lid.json",
+    "view": {
+        "eye": [
+            20.75,
+            73.5,
+            78.6
+        ],
+        "target": [
+            20.75,
+            73.5,
+            13.6
+        ],
+        "up": [
+            0,
+            1,
+            0
+        ]
+    },
+    "settings": {
+        "slidingLidNubsEnabled": true
+    },
+    "camera": "perspective",
+    "section": {
+        "plane": "xy",
+        "offset": 13.6,
+        "flip": false
+    }
+}

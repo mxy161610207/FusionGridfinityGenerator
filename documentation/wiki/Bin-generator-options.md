@@ -213,12 +213,16 @@ Which bodies are generated and how they are placed:
 - **Bin only** generates only the bin with its internal track.
 - **Lid only** generates only the standalone lid laid flat on the XY plane.
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/gif/bin-sliding-lid-output-dark.gif"><img src="../assets/gif/bin-sliding-lid-output-light.gif" alt="Enabling Sliding lid track on a 1x2x3U bin and switching between Closed, Side by side, Bin only and Lid only outputs"></picture>
+
 ## Side lip end style
 Default: <!-- default:bin_sliding_lid_side_lip_style -->
 
 How the front ends of the left and right stacking lips terminate where the lid slides out:
 - **Rounded** ends each side lip with a smooth rounded arc.
 - **Chamfer** cuts each side lip at a configurable angle from horizontal and unlocks the options below.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/gif/bin-sliding-lid-side-lip-dark.gif"><img src="../assets/gif/bin-sliding-lid-side-lip-light.gif" alt="Switching Side lip end style between Rounded, Chamfer 90°, Chamfer 45° and 45° full-height chamfer"></picture>
 
 ### Lip on lid
 Default: <!-- default:bin_sliding_lid_lip_on_lid -->
@@ -229,6 +233,8 @@ Active when **Side lip end style** is **Chamfer**. Moves the front stacking lip 
 Default: <!-- default:bin_sliding_lid_lip_clearance -->
 
 Active when **Side lip end style** is **Chamfer** and **Lip on lid** is enabled. Leaves a small clearance gap along the front seam between the lid's integrated lip and the bin's side lips.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/diagrams/bin-sliding-lid-seam-dark.svg"><img src="../assets/diagrams/bin-sliding-lid-seam-light.svg" alt="Side profile where the sliding lid's integrated front lip meets the bin's side lip, showing the lip seam gap, chamfer angle and full-height chamfer line" width="600"></picture>
 
 ### Chamfer angle
 Default: <!-- default:bin_sliding_lid_lip_angle -->
@@ -248,6 +254,10 @@ Grip recess cut into the top face of the lid:
 - **Finger recess** adds an oblong recess near the front edge of the lid.
 - **Center round recess** adds a centered blind round recess (`Ø15 mm × 1.2 mm`, smaller bins clamp automatically) with a filleted floor and a `0.2 mm × 45°` chamfered top rim.
 
+None | Finger recess | Center round recess
+:-------------------------:|:-------------------------:|:-------------------------:
+<img src="../assets/models/bin-sl-pull-none.png" alt="Flat sliding lid without pull recess"> | <img src="../assets/models/bin-sl-pull-finger.png" alt="Sliding lid with front oblong finger recess"> | <img src="../assets/models/bin-sl-pull-round.png" alt="Sliding lid with centered blind round recess">
+
 ## Lid drop offset
 Default: <!-- default:bin_sliding_lid_headroom -->
 
@@ -258,6 +268,8 @@ Extra vertical drop added below the built-in `0.8 mm` minimum stacking clearance
 ```
 
 For example, `0.00 mm` leaves `0.8 mm` of clearance and `1.00 mm` leaves `1.8 mm`.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/gif/bin-sliding-lid-drop-dark.gif"><img src="../assets/gif/bin-sliding-lid-drop-light.gif" alt="Cross section showing Lid drop offset changing from 0.0 mm to 1.5 mm to 3.0 mm"></picture>
 
 ## Lid thickness (0 = auto)
 Default: <!-- default:bin_sliding_lid_thickness -->
@@ -279,6 +291,8 @@ Default: <!-- default:bin_sliding_lid_clearance -->
 
 Per-side clearance between the dovetail edges of the lid and the bin groove. Smaller values give a tighter friction fit; the default `0.20 mm` is tuned for smooth PETG sliding over the detent nubs.
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/gif/bin-sliding-lid-clearance-dark.gif"><img src="../assets/gif/bin-sliding-lid-clearance-light.gif" alt="Side cross section of the dovetail track showing 0.10 mm, 0.20 mm and 0.60 mm per-side clearance"></picture>
+
 ## Front support shelf
 Default: <!-- default:bin_sliding_lid_front_support_enabled -->
 
@@ -289,10 +303,16 @@ Default: <!-- default:bin_sliding_lid_front_support_width -->
 
 Width of the front internal anti-sag support shelf when **Front support shelf** is enabled.
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/gif/bin-sliding-lid-front-support-dark.gif"><img src="../assets/gif/bin-sliding-lid-front-support-light.gif" alt="Top-down view of a bin-only sliding-lid box toggling Front support shelf on and increasing width from 3.5 mm to 8.0 mm"></picture>
+
 ## Detent nubs
 Default: <!-- default:bin_sliding_lid_nubs_enabled -->
 
 Adds `0.5 mm` side retention nubs near the back of the bin track and matching notches on the lid edges for a tactile closed detent.
+
+Detent nubs on | Detent nubs off
+:-------------------------:|:-------------------------:
+<img src="../assets/models/bin-sl-nubs-on.png" alt="Top-down horizontal cross section with detent nubs enabled"> | <img src="../assets/models/bin-sl-nubs-off.png" alt="Top-down horizontal cross section with detent nubs disabled">
 
 ## Lid window
 Default: <!-- default:bin_sliding_lid_cutout_enabled -->
@@ -323,6 +343,8 @@ Horizontal offset of the window center from the center of the lid, clamped safel
 Default: <!-- default:bin_sliding_lid_cutout_offset_y -->
 
 Front/back offset of the window center from the visual center of the lid, clamped safely inside the flat top area.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/gif/bin-sliding-lid-window-dark.gif"><img src="../assets/gif/bin-sliding-lid-window-light.gif" alt="Enabling Lid window and adjusting width, length, corner radius and X/Y offsets"></picture>
 
 # Bin compartments
 

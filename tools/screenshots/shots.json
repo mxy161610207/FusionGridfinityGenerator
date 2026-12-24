@@ -1,311 +1,1202 @@
 {
     "output": "documentation/assets/ui",
     "shots": [
-        {"name": "context-menu-gridfinity-scene", "menu": {"items": [{"label": "OK"}, {"label": "Cancel"}, {"label": "Create Selection Set"}, {"label": "Create Sketch"}, {"label": "Extrude", "shortcut": "E"}, {"label": "Offset Plane"}, {"label": "Shell"}, {"separator": true}, {"label": "Edit Feature"}, {"label": "Edit Profile Sketch"}, {"separator": true}, {"label": "Appearance", "shortcut": "A"}, {"label": "Texture Map Controls"}, {"label": "Properties"}, {"separator": true}, {"label": "Gridfinity export", "icon": "commands/commandExport/resources/32x32.png"}, {"separator": true}, {"label": "Rename"}, {"separator": true}, {"label": "Show/Hide", "icon": "eye", "shortcut": "V"}, {"separator": true}, {"label": "Selectable/Unselectable"}, {"separator": true}, {"label": "Find in Browser"}, {"label": "Find in Window"}, {"separator": true}, {"label": "Gridfinity settings", "icon": "commands/commandShowSettings/resources/32x32.png"}, {"label": "Gridfinity rebuild", "icon": "commands/commandShowSettings/resources/rebuild/32x32.png"}, {"label": "Gridfinity clone", "icon": "commands/commandShowSettings/resources/clone/32x32.png", "hover": true}], "scene": {"width": 460, "height": 270, "model": {"picture": "documentation/assets/models/bin-label-text.png", "x": -10, "y": -20, "width": 320}, "menuAt": [250, -170]}}},
-        {"name": "context-menu-gridfinity", "menu": {"cutTop": true, "items": [{"label": "Show/Hide", "icon": "eye", "shortcut": "V"}, {"separator": true}, {"label": "Selectable/Unselectable"}, {"separator": true}, {"label": "Find in Browser"}, {"label": "Find in Window"}, {"separator": true}, {"label": "Gridfinity settings", "icon": "commands/commandShowSettings/resources/32x32.png"}, {"label": "Gridfinity rebuild", "icon": "commands/commandShowSettings/resources/rebuild/32x32.png"}, {"label": "Gridfinity clone", "icon": "commands/commandShowSettings/resources/clone/32x32.png"}]}},
-        {"name": "context-menu-export-scene", "menu": {"items": [{"label": "OK"}, {"label": "Cancel"}, {"label": "Create Selection Set"}, {"label": "Create Sketch"}, {"label": "Extrude", "shortcut": "E"}, {"label": "Offset Plane"}, {"label": "Shell"}, {"separator": true}, {"label": "Edit Feature"}, {"label": "Edit Profile Sketch"}, {"separator": true}, {"label": "Appearance", "shortcut": "A"}, {"label": "Texture Map Controls"}, {"label": "Properties"}, {"separator": true}, {"label": "Gridfinity export", "icon": "commands/commandExport/resources/32x32.png", "hover": true}, {"separator": true}, {"label": "Rename"}, {"separator": true}, {"label": "Show/Hide", "icon": "eye", "shortcut": "V"}, {"separator": true}, {"label": "Selectable/Unselectable"}, {"separator": true}, {"label": "Find in Browser"}, {"label": "Find in Window"}, {"separator": true}, {"label": "Gridfinity settings", "icon": "commands/commandShowSettings/resources/32x32.png"}, {"label": "Gridfinity rebuild", "icon": "commands/commandShowSettings/resources/rebuild/32x32.png"}, {"label": "Gridfinity clone", "icon": "commands/commandShowSettings/resources/clone/32x32.png"}], "scene": {"width": 460, "height": 270, "model": {"picture": "documentation/assets/models/bin-label-text.png", "x": -10, "y": -20, "width": 320}, "menuAt": [250, -170]}}},
+        {
+            "name": "context-menu-gridfinity-scene",
+            "menu": {
+                "items": [
+                    {
+                        "label": "OK"
+                    },
+                    {
+                        "label": "Cancel"
+                    },
+                    {
+                        "label": "Create Selection Set"
+                    },
+                    {
+                        "label": "Create Sketch"
+                    },
+                    {
+                        "label": "Extrude",
+                        "shortcut": "E"
+                    },
+                    {
+                        "label": "Offset Plane"
+                    },
+                    {
+                        "label": "Shell"
+                    },
+                    {
+                        "separator": true
+                    },
+                    {
+                        "label": "Edit Feature"
+                    },
+                    {
+                        "label": "Edit Profile Sketch"
+                    },
+                    {
+                        "separator": true
+                    },
+                    {
+                        "label": "Appearance",
+                        "shortcut": "A"
+                    },
+                    {
+                        "label": "Texture Map Controls"
+                    },
+                    {
+                        "label": "Properties"
+                    },
+                    {
+                        "separator": true
+                    },
+                    {
+                        "label": "Gridfinity export",
+                        "icon": "commands/commandExport/resources/32x32.png"
+                    },
+                    {
+                        "separator": true
+                    },
+                    {
+                        "label": "Rename"
+                    },
+                    {
+                        "separator": true
+                    },
+                    {
+                        "label": "Show/Hide",
+                        "icon": "eye",
+                        "shortcut": "V"
+                    },
+                    {
+                        "separator": true
+                    },
+                    {
+                        "label": "Selectable/Unselectable"
+                    },
+                    {
+                        "separator": true
+                    },
+                    {
+                        "label": "Find in Browser"
+                    },
+                    {
+                        "label": "Find in Window"
+                    },
+                    {
+                        "separator": true
+                    },
+                    {
+                        "label": "Gridfinity settings",
+                        "icon": "commands/commandShowSettings/resources/32x32.png"
+                    },
+                    {
+                        "label": "Gridfinity rebuild",
+                        "icon": "commands/commandShowSettings/resources/rebuild/32x32.png"
+                    },
+                    {
+                        "label": "Gridfinity clone",
+                        "icon": "commands/commandShowSettings/resources/clone/32x32.png",
+                        "hover": true
+                    }
+                ],
+                "scene": {
+                    "width": 460,
+                    "height": 270,
+                    "model": {
+                        "picture": "documentation/assets/models/bin-label-text.png",
+                        "x": -10,
+                        "y": -20,
+                        "width": 320
+                    },
+                    "menuAt": [
+                        250,
+                        -170
+                    ]
+                }
+            }
+        },
+        {
+            "name": "context-menu-gridfinity",
+            "menu": {
+                "cutTop": true,
+                "items": [
+                    {
+                        "label": "Show/Hide",
+                        "icon": "eye",
+                        "shortcut": "V"
+                    },
+                    {
+                        "separator": true
+                    },
+                    {
+                        "label": "Selectable/Unselectable"
+                    },
+                    {
+                        "separator": true
+                    },
+                    {
+                        "label": "Find in Browser"
+                    },
+                    {
+                        "label": "Find in Window"
+                    },
+                    {
+                        "separator": true
+                    },
+                    {
+                        "label": "Gridfinity settings",
+                        "icon": "commands/commandShowSettings/resources/32x32.png"
+                    },
+                    {
+                        "label": "Gridfinity rebuild",
+                        "icon": "commands/commandShowSettings/resources/rebuild/32x32.png"
+                    },
+                    {
+                        "label": "Gridfinity clone",
+                        "icon": "commands/commandShowSettings/resources/clone/32x32.png"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "context-menu-export-scene",
+            "menu": {
+                "items": [
+                    {
+                        "label": "OK"
+                    },
+                    {
+                        "label": "Cancel"
+                    },
+                    {
+                        "label": "Create Selection Set"
+                    },
+                    {
+                        "label": "Create Sketch"
+                    },
+                    {
+                        "label": "Extrude",
+                        "shortcut": "E"
+                    },
+                    {
+                        "label": "Offset Plane"
+                    },
+                    {
+                        "label": "Shell"
+                    },
+                    {
+                        "separator": true
+                    },
+                    {
+                        "label": "Edit Feature"
+                    },
+                    {
+                        "label": "Edit Profile Sketch"
+                    },
+                    {
+                        "separator": true
+                    },
+                    {
+                        "label": "Appearance",
+                        "shortcut": "A"
+                    },
+                    {
+                        "label": "Texture Map Controls"
+                    },
+                    {
+                        "label": "Properties"
+                    },
+                    {
+                        "separator": true
+                    },
+                    {
+                        "label": "Gridfinity export",
+                        "icon": "commands/commandExport/resources/32x32.png",
+                        "hover": true
+                    },
+                    {
+                        "separator": true
+                    },
+                    {
+                        "label": "Rename"
+                    },
+                    {
+                        "separator": true
+                    },
+                    {
+                        "label": "Show/Hide",
+                        "icon": "eye",
+                        "shortcut": "V"
+                    },
+                    {
+                        "separator": true
+                    },
+                    {
+                        "label": "Selectable/Unselectable"
+                    },
+                    {
+                        "separator": true
+                    },
+                    {
+                        "label": "Find in Browser"
+                    },
+                    {
+                        "label": "Find in Window"
+                    },
+                    {
+                        "separator": true
+                    },
+                    {
+                        "label": "Gridfinity settings",
+                        "icon": "commands/commandShowSettings/resources/32x32.png"
+                    },
+                    {
+                        "label": "Gridfinity rebuild",
+                        "icon": "commands/commandShowSettings/resources/rebuild/32x32.png"
+                    },
+                    {
+                        "label": "Gridfinity clone",
+                        "icon": "commands/commandShowSettings/resources/clone/32x32.png"
+                    }
+                ],
+                "scene": {
+                    "width": 460,
+                    "height": 270,
+                    "model": {
+                        "picture": "documentation/assets/models/bin-label-text.png",
+                        "x": -10,
+                        "y": -20,
+                        "width": 320
+                    },
+                    "menuAt": [
+                        250,
+                        -170
+                    ]
+                }
+            }
+        },
         {
             "name": "fusion-dialog-export",
             "command": "export",
-            "values": {"export_bodies": 4, "export_folder": "~/Downloads"}
+            "values": {
+                "export_bodies": 4,
+                "export_folder": "~/Downloads"
+            }
         },
         {
             "name": "fusion-dialog-bin-generator",
             "command": "bin",
-            "themes": ["light"]
+            "themes": [
+                "light"
+            ]
         },
         {
             "name": "fusion-dialog-baseplate-generator",
             "command": "baseplate",
-            "themes": ["light"],
-            "values": {"print_bed_preset_dropdown": "Prusa XL (360 x 360 mm)", "print_bed_width": "360 mm", "print_bed_length": "360 mm"}
+            "themes": [
+                "light"
+            ],
+            "values": {
+                "print_bed_preset_dropdown": "Prusa XL (360 x 360 mm)",
+                "print_bed_width": "360 mm",
+                "print_bed_length": "360 mm"
+            }
         },
         {
             "name": "bin-uniform-compartments-options",
             "command": "bin",
-            "themes": ["light"],
-            "values": {"compartments_grid_w": 4, "compartments_grid_l": 2},
-            "inputs": ["compartments_group:header", "compartments_grid_browser", "compartments_show_layout"]
+            "themes": [
+                "light"
+            ],
+            "values": {
+                "compartments_grid_w": 4,
+                "compartments_grid_l": 2
+            },
+            "inputs": [
+                "compartments_group:header",
+                "compartments_grid_browser",
+                "compartments_show_layout"
+            ]
         },
         {
             "name": "bin-custom-compartments-variant-a-options",
             "command": "bin",
-            "themes": ["light"],
-            "values": {"compartments_grid_w": 4, "compartments_grid_l": 6, "compartments_show_layout": true},
-            "globals": {"compartmentPockets": [
-                {"x": 0, "y": 0, "width": 2, "length": 2},
-                {"x": 0, "y": 2, "width": 1, "length": 4},
-                {"x": 1, "y": 2, "width": 1, "length": 4},
-                {"x": 2, "y": 0, "width": 2, "length": 5},
-                {"x": 2, "y": 5, "width": 2, "length": 1}
-            ]},
-            "inputs": ["compartments_group:header", "compartments_browser"]
+            "themes": [
+                "light"
+            ],
+            "values": {
+                "compartments_grid_w": 4,
+                "compartments_grid_l": 6,
+                "compartments_show_layout": true
+            },
+            "globals": {
+                "compartmentPockets": [
+                    {
+                        "x": 0,
+                        "y": 0,
+                        "width": 2,
+                        "length": 2
+                    },
+                    {
+                        "x": 0,
+                        "y": 2,
+                        "width": 1,
+                        "length": 4
+                    },
+                    {
+                        "x": 1,
+                        "y": 2,
+                        "width": 1,
+                        "length": 4
+                    },
+                    {
+                        "x": 2,
+                        "y": 0,
+                        "width": 2,
+                        "length": 5
+                    },
+                    {
+                        "x": 2,
+                        "y": 5,
+                        "width": 2,
+                        "length": 1
+                    }
+                ]
+            },
+            "inputs": [
+                "compartments_group:header",
+                "compartments_browser"
+            ]
         },
         {
             "name": "bin-custom-compartments-variant-b-options",
             "command": "bin",
-            "themes": ["light"],
-            "values": {"compartments_grid_w": 4, "compartments_grid_l": 6, "compartments_show_layout": true},
-            "globals": {"compartmentPockets": [
-                {"x": 0, "y": 0, "width": 1, "length": 1},
-                {"x": 1, "y": 0, "width": 1, "length": 1},
-                {"x": 2, "y": 0, "width": 1, "length": 1},
-                {"x": 3, "y": 0, "width": 1, "length": 1},
-                {"x": 0, "y": 1, "width": 4, "length": 1},
-                {"x": 0, "y": 2, "width": 1, "length": 4},
-                {"x": 1, "y": 2, "width": 1, "length": 4},
-                {"x": 2, "y": 2, "width": 1, "length": 3},
-                {"x": 3, "y": 2, "width": 1, "length": 4},
-                {"x": 2, "y": 5, "width": 2, "length": 1}
-            ]},
-            "inputs": ["compartments_group:header", "compartments_browser"]
+            "themes": [
+                "light"
+            ],
+            "values": {
+                "compartments_grid_w": 4,
+                "compartments_grid_l": 6,
+                "compartments_show_layout": true
+            },
+            "globals": {
+                "compartmentPockets": [
+                    {
+                        "x": 0,
+                        "y": 0,
+                        "width": 1,
+                        "length": 1
+                    },
+                    {
+                        "x": 1,
+                        "y": 0,
+                        "width": 1,
+                        "length": 1
+                    },
+                    {
+                        "x": 2,
+                        "y": 0,
+                        "width": 1,
+                        "length": 1
+                    },
+                    {
+                        "x": 3,
+                        "y": 0,
+                        "width": 1,
+                        "length": 1
+                    },
+                    {
+                        "x": 0,
+                        "y": 1,
+                        "width": 4,
+                        "length": 1
+                    },
+                    {
+                        "x": 0,
+                        "y": 2,
+                        "width": 1,
+                        "length": 4
+                    },
+                    {
+                        "x": 1,
+                        "y": 2,
+                        "width": 1,
+                        "length": 4
+                    },
+                    {
+                        "x": 2,
+                        "y": 2,
+                        "width": 1,
+                        "length": 3
+                    },
+                    {
+                        "x": 3,
+                        "y": 2,
+                        "width": 1,
+                        "length": 4
+                    },
+                    {
+                        "x": 2,
+                        "y": 5,
+                        "width": 2,
+                        "length": 1
+                    }
+                ]
+            },
+            "inputs": [
+                "compartments_group:header",
+                "compartments_browser"
+            ]
         },
         {
             "name": "bin-custom-shape-drawing",
             "output": "tools/screenshots/dialogs",
             "command": "bin",
-            "values": {"bin_width": 2.5},
-            "inputs": ["bin_dimensions_group"],
+            "values": {
+                "bin_width": 2.5
+            },
+            "inputs": [
+                "bin_dimensions_group"
+            ],
             "steps": [
-                {"click": "custom_shape"},
-                {"wait": 600},
-                {"drag": {"page": "shape_browser", "selector": "svg", "from": [0.92, 0.15], "to": [0.92, 0.5]}},
-                {"model": 1},
-                {"wait": 800},
-                {"click": {"page": "shape_browser", "selector": "#fill"}},
-                {"model": 0},
-                {"wait": 600}
+                {
+                    "click": "custom_shape"
+                },
+                {
+                    "wait": 600
+                },
+                {
+                    "drag": {
+                        "page": "shape_browser",
+                        "selector": "svg",
+                        "from": [
+                            0.92,
+                            0.15
+                        ],
+                        "to": [
+                            0.92,
+                            0.5
+                        ]
+                    }
+                },
+                {
+                    "model": 1
+                },
+                {
+                    "wait": 800
+                },
+                {
+                    "click": {
+                        "page": "shape_browser",
+                        "selector": "#fill"
+                    }
+                },
+                {
+                    "model": 0
+                },
+                {
+                    "wait": 600
+                }
             ]
         },
         {
             "name": "bin-features-editing",
             "output": "tools/screenshots/dialogs",
             "command": "bin",
-            "inputs": ["bin_dimensions_group:header", "bin_wall_thickness"],
+            "inputs": [
+                "bin_dimensions_group:header",
+                "bin_wall_thickness"
+            ],
             "steps": [
-                {"spin": {"input": "bin_width", "direction": "up", "times": 2}},
-                {"model": 1},
-                {"select": {"input": "bin_type", "item": "Shelled"}},
-                {"model": 2},
-                {"type": {"input": "bin_wall_thickness", "text": "0.8"}},
-                {"model": 3},
-                {"wait": 400}
+                {
+                    "spin": {
+                        "input": "bin_width",
+                        "direction": "up",
+                        "times": 2
+                    }
+                },
+                {
+                    "model": 1
+                },
+                {
+                    "select": {
+                        "input": "bin_type",
+                        "item": "Shelled"
+                    }
+                },
+                {
+                    "model": 2
+                },
+                {
+                    "type": {
+                        "input": "bin_wall_thickness",
+                        "text": "0.8"
+                    }
+                },
+                {
+                    "model": 3
+                },
+                {
+                    "wait": 400
+                }
             ]
         },
         {
             "name": "bin-compartments-merging",
             "output": "tools/screenshots/dialogs",
             "command": "bin",
-            "values": {"compartments_grid_w": 3, "compartments_grid_l": 2, "compartments_show_layout": true, "bin_has_tab": true},
-            "inputs": ["compartments_group:header", "compartments_browser"],
+            "values": {
+                "compartments_grid_w": 3,
+                "compartments_grid_l": 2,
+                "compartments_show_layout": true,
+                "bin_has_tab": true
+            },
+            "inputs": [
+                "compartments_group:header",
+                "compartments_browser"
+            ],
             "steps": [
-                {"drag": {"page": "compartments_browser", "selector": "#drawing svg", "from": [0.15, 0.25], "to": [0.5, 0.25]}},
-                {"model": 1},
-                {"wait": 500},
-                {"type": {"page": "compartments_browser", "selector": "input[type=text]", "text": "Screws"}},
-                {"model": 2},
-                {"wait": 600}
+                {
+                    "drag": {
+                        "page": "compartments_browser",
+                        "selector": "#drawing svg",
+                        "from": [
+                            0.15,
+                            0.25
+                        ],
+                        "to": [
+                            0.5,
+                            0.25
+                        ]
+                    }
+                },
+                {
+                    "model": 1
+                },
+                {
+                    "wait": 500
+                },
+                {
+                    "type": {
+                        "page": "compartments_browser",
+                        "selector": "input[type=text]",
+                        "text": "Screws"
+                    }
+                },
+                {
+                    "model": 2
+                },
+                {
+                    "wait": 600
+                }
             ]
         },
         {
             "name": "bin-bottom-options-dialog",
             "output": "tools/screenshots/dialogs",
             "command": "bin",
-            "inputs": ["bin_base_features_group:header", "magnet_height"],
+            "inputs": [
+                "bin_base_features_group:header",
+                "magnet_height"
+            ],
             "steps": [
-                {"wait": 1200},
-                {"click": "bin_screw_holes"},
-                {"model": 1},
-                {"wait": 1200},
-                {"click": "bin_screw_holes"},
-                {"click": "bin_magnet_cutouts"},
-                {"model": 2},
-                {"wait": 1200},
-                {"click": "bin_magnet_cutouts_tabs"},
-                {"model": 3},
-                {"wait": 1200},
-                {"click": "bin_magnet_cutouts_tabs"},
-                {"model": 2},
-                {"wait": 1200},
-                {"click": "bin_screw_holes"},
-                {"model": 4},
-                {"wait": 1200},
-                {"click": "bin_screw_holes"},
-                {"click": "bin_magnet_cutouts"},
-                {"model": 0}
+                {
+                    "wait": 1200
+                },
+                {
+                    "click": "bin_screw_holes"
+                },
+                {
+                    "model": 1
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "click": "bin_screw_holes"
+                },
+                {
+                    "click": "bin_magnet_cutouts"
+                },
+                {
+                    "model": 2
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "click": "bin_magnet_cutouts_tabs"
+                },
+                {
+                    "model": 3
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "click": "bin_magnet_cutouts_tabs"
+                },
+                {
+                    "model": 2
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "click": "bin_screw_holes"
+                },
+                {
+                    "model": 4
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "click": "bin_screw_holes"
+                },
+                {
+                    "click": "bin_magnet_cutouts"
+                },
+                {
+                    "model": 0
+                }
             ]
         },
         {
             "name": "bin-half-grid-dialog",
             "output": "tools/screenshots/dialogs",
             "command": "bin",
-            "values": {"bin_width": 2, "bin_length": 1},
-            "inputs": ["bin_dimensions_group:header", "half_grid"],
+            "values": {
+                "bin_width": 2,
+                "bin_length": 1
+            },
+            "inputs": [
+                "bin_dimensions_group:header",
+                "half_grid"
+            ],
             "steps": [
-                {"wait": 1200},
-                {"click": "half_grid"},
-                {"model": 1},
-                {"wait": 1200},
-                {"click": "half_grid"},
-                {"spin": {"input": "bin_width", "direction": "up"}},
-                {"model": 2},
-                {"wait": 1200},
-                {"spin": {"input": "bin_width", "direction": "down"}},
-                {"model": 0}
+                {
+                    "wait": 1200
+                },
+                {
+                    "click": "half_grid"
+                },
+                {
+                    "model": 1
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "click": "half_grid"
+                },
+                {
+                    "spin": {
+                        "input": "bin_width",
+                        "direction": "up"
+                    }
+                },
+                {
+                    "model": 2
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "spin": {
+                        "input": "bin_width",
+                        "direction": "down"
+                    }
+                },
+                {
+                    "model": 0
+                }
             ]
         },
         {
             "name": "baseplate-types-dialog",
             "output": "tools/screenshots/dialogs",
             "command": "baseplate",
-            "values": {"sizing_mode_dropdown": "Grid units", "plate_width": 2, "plate_length": 3},
-            "inputs": ["plate_features:header", "plate_type_dropdown"],
+            "values": {
+                "sizing_mode_dropdown": "Grid units",
+                "plate_width": 2,
+                "plate_length": 3
+            },
+            "inputs": [
+                "plate_features:header",
+                "plate_type_dropdown"
+            ],
             "steps": [
-                {"wait": 1200},
-                {"select": {"input": "plate_type_dropdown", "item": "Skeletonized"}},
-                {"model": 1},
-                {"wait": 1200},
-                {"select": {"input": "plate_type_dropdown", "item": "Full"}},
-                {"model": 2},
-                {"wait": 1200},
-                {"select": {"input": "plate_type_dropdown", "item": "Light"}},
-                {"model": 0}
+                {
+                    "wait": 1200
+                },
+                {
+                    "select": {
+                        "input": "plate_type_dropdown",
+                        "item": "Skeletonized"
+                    }
+                },
+                {
+                    "model": 1
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "select": {
+                        "input": "plate_type_dropdown",
+                        "item": "Full"
+                    }
+                },
+                {
+                    "model": 2
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "select": {
+                        "input": "plate_type_dropdown",
+                        "item": "Light"
+                    }
+                },
+                {
+                    "model": 0
+                }
             ]
         },
         {
             "name": "baseplate-fill-area-dialog",
             "output": "tools/screenshots/dialogs",
             "command": "baseplate",
-            "values": {"sizing_mode_dropdown": "Grid units", "plate_width": 2, "plate_length": 3, "fill_area_width": "450 mm", "fill_area_length": "200 mm", "print_bed_preset_dropdown": "Prusa MK3, MK4 (250 x 210 mm)", "print_bed_width": "250 mm", "print_bed_length": "210 mm", "xy_dimensions": true, "print_bed_group": true, "plate_features": false, "input_changes_group": false, "preview_group": false},
-            "inputs": ["xy_dimensions:header", "layout_browser"],
+            "values": {
+                "sizing_mode_dropdown": "Grid units",
+                "plate_width": 2,
+                "plate_length": 3,
+                "fill_area_width": "450 mm",
+                "fill_area_length": "200 mm",
+                "print_bed_preset_dropdown": "Prusa MK3, MK4 (250 x 210 mm)",
+                "print_bed_width": "250 mm",
+                "print_bed_length": "210 mm",
+                "xy_dimensions": true,
+                "print_bed_group": true,
+                "plate_features": false,
+                "input_changes_group": false,
+                "preview_group": false
+            },
+            "inputs": [
+                "xy_dimensions:header",
+                "layout_browser"
+            ],
             "steps": [
-                {"wait": 1200},
-                {"select": {"input": "sizing_mode_dropdown", "item": "Fill area"}},
-                {"model": 1},
-                {"wait": 1200},
-                {"type": {"input": "fill_area_length", "text": "300"}},
-                {"model": 2},
-                {"wait": 1200},
-                {"select": {"input": "print_bed_preset_dropdown", "item": "Prusa MINI (180 x 180 mm)"}},
-                {"model": 3},
-                {"wait": 1200},
-                {"select": {"input": "print_bed_preset_dropdown", "item": "Prusa XL (360 x 360 mm)"}},
-                {"model": 4},
-                {"wait": 1600},
-                {"select": {"input": "sizing_mode_dropdown", "item": "Grid units"}},
-                {"model": 0}
+                {
+                    "wait": 1200
+                },
+                {
+                    "select": {
+                        "input": "sizing_mode_dropdown",
+                        "item": "Fill area"
+                    }
+                },
+                {
+                    "model": 1
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "type": {
+                        "input": "fill_area_length",
+                        "text": "300"
+                    }
+                },
+                {
+                    "model": 2
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "select": {
+                        "input": "print_bed_preset_dropdown",
+                        "item": "Prusa MINI (180 x 180 mm)"
+                    }
+                },
+                {
+                    "model": 3
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "select": {
+                        "input": "print_bed_preset_dropdown",
+                        "item": "Prusa XL (360 x 360 mm)"
+                    }
+                },
+                {
+                    "model": 4
+                },
+                {
+                    "wait": 1600
+                },
+                {
+                    "select": {
+                        "input": "sizing_mode_dropdown",
+                        "item": "Grid units"
+                    }
+                },
+                {
+                    "model": 0
+                }
             ]
         },
         {
             "name": "baseplate-connection-holes-dialog",
             "output": "tools/screenshots/dialogs",
             "command": "baseplate",
-            "values": {"sizing_mode_dropdown": "Grid units", "plate_width": 2, "plate_length": 3, "plate_type_dropdown": "Skeletonized", "advanced_plate_size_group": true},
-            "inputs": ["advanced_plate_size_group:header", "connection_hole_diameter"],
+            "values": {
+                "sizing_mode_dropdown": "Grid units",
+                "plate_width": 2,
+                "plate_length": 3,
+                "plate_type_dropdown": "Skeletonized",
+                "advanced_plate_size_group": true
+            },
+            "inputs": [
+                "advanced_plate_size_group:header",
+                "connection_hole_diameter"
+            ],
             "steps": [
-                {"wait": 1200},
-                {"click": "has_connection_hole"},
-                {"model": 1},
-                {"wait": 1200},
-                {"type": {"input": "connection_hole_diameter", "text": "5"}},
-                {"model": 2},
-                {"wait": 1200},
-                {"type": {"input": "connection_hole_diameter", "text": "3.2"}},
-                {"click": "has_connection_hole"},
-                {"model": 0}
+                {
+                    "wait": 1200
+                },
+                {
+                    "click": "has_connection_hole"
+                },
+                {
+                    "model": 1
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "type": {
+                        "input": "connection_hole_diameter",
+                        "text": "5"
+                    }
+                },
+                {
+                    "model": 2
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "type": {
+                        "input": "connection_hole_diameter",
+                        "text": "3.2"
+                    }
+                },
+                {
+                    "click": "has_connection_hole"
+                },
+                {
+                    "model": 0
+                }
             ]
         },
         {
             "name": "bin-label-tab-options-dialog",
             "output": "tools/screenshots/dialogs",
             "command": "bin",
-            "values": {"bin_width": 3, "bin_length": 2, "bin_has_tab": true, "bin_tab_length": 3, "bin_tab_position": 0},
-            "inputs": ["bin_tab_features_group:header", "bin_tab_top_angle"],
+            "values": {
+                "bin_width": 3,
+                "bin_length": 2,
+                "bin_has_tab": true,
+                "bin_tab_length": 3,
+                "bin_tab_position": 0
+            },
+            "inputs": [
+                "bin_tab_features_group:header",
+                "bin_tab_top_angle"
+            ],
             "steps": [
-                {"wait": 1200},
-                {"type": {"input": "bin_tab_length", "text": "1"}},
-                {"model": 1},
-                {"wait": 1200},
-                {"type": {"input": "bin_tab_position", "text": "1"}},
-                {"model": 2},
-                {"wait": 1200},
-                {"type": {"input": "bin_tab_position", "text": "0"}},
-                {"type": {"input": "bin_tab_length", "text": "3"}},
-                {"type": {"input": "bin_tab_top_angle", "text": "30"}},
-                {"model": 3},
-                {"wait": 1200},
-                {"type": {"input": "bin_tab_top_angle", "text": "0"}},
-                {"model": 0}
+                {
+                    "wait": 1200
+                },
+                {
+                    "type": {
+                        "input": "bin_tab_length",
+                        "text": "1"
+                    }
+                },
+                {
+                    "model": 1
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "type": {
+                        "input": "bin_tab_position",
+                        "text": "1"
+                    }
+                },
+                {
+                    "model": 2
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "type": {
+                        "input": "bin_tab_position",
+                        "text": "0"
+                    }
+                },
+                {
+                    "type": {
+                        "input": "bin_tab_length",
+                        "text": "3"
+                    }
+                },
+                {
+                    "type": {
+                        "input": "bin_tab_top_angle",
+                        "text": "30"
+                    }
+                },
+                {
+                    "model": 3
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "type": {
+                        "input": "bin_tab_top_angle",
+                        "text": "0"
+                    }
+                },
+                {
+                    "model": 0
+                }
             ]
         },
         {
             "name": "bin-creases-dialog",
             "output": "tools/screenshots/dialogs",
             "command": "bin",
-            "values": {"bin_width": 1, "bin_length": 4, "bin_height": 10, "wall_creases": false},
-            "inputs": ["wall_creases", "wall_crease_min_height"],
+            "values": {
+                "bin_width": 1,
+                "bin_length": 4,
+                "bin_height": 10,
+                "wall_creases": false
+            },
+            "inputs": [
+                "wall_creases",
+                "wall_crease_min_height"
+            ],
             "steps": [
-                {"wait": 1200},
-                {"click": "wall_creases"},
-                {"model": 1},
-                {"wait": 1200},
-                {"type": {"input": "wall_crease_max_panel_length", "text": "2"}},
-                {"model": 2},
-                {"wait": 1200},
-                {"type": {"input": "wall_crease_max_panel_length", "text": "4.75"}},
-                {"model": 1},
-                {"wait": 600},
-                {"click": "wall_creases"},
-                {"model": 0}
+                {
+                    "wait": 1200
+                },
+                {
+                    "click": "wall_creases"
+                },
+                {
+                    "model": 1
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "type": {
+                        "input": "wall_crease_max_panel_length",
+                        "text": "2"
+                    }
+                },
+                {
+                    "model": 2
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "type": {
+                        "input": "wall_crease_max_panel_length",
+                        "text": "4.75"
+                    }
+                },
+                {
+                    "model": 1
+                },
+                {
+                    "wait": 600
+                },
+                {
+                    "click": "wall_creases"
+                },
+                {
+                    "model": 0
+                }
             ]
         },
         {
             "name": "bin-lip-dialog",
             "output": "tools/screenshots/dialogs",
             "command": "bin",
-            "values": {"bin_width": 1, "bin_length": 1, "bin_height": 2},
-            "inputs": ["with_lip", "lip_top_trimmed"],
+            "values": {
+                "bin_width": 1,
+                "bin_length": 1,
+                "bin_height": 2
+            },
+            "inputs": [
+                "with_lip",
+                "lip_top_trimmed"
+            ],
             "steps": [
-                {"wait": 1200},
-                {"select": {"input": "lip_type", "item": "Full"}},
-                {"model": 1},
-                {"wait": 1200},
-                {"click": "lip_top_trimmed"},
-                {"model": 2},
-                {"wait": 1200},
-                {"click": "lip_top_trimmed"},
-                {"select": {"input": "lip_type", "item": "Light"}},
-                {"model": 0}
+                {
+                    "wait": 1200
+                },
+                {
+                    "select": {
+                        "input": "lip_type",
+                        "item": "Full"
+                    }
+                },
+                {
+                    "model": 1
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "click": "lip_top_trimmed"
+                },
+                {
+                    "model": 2
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "click": "lip_top_trimmed"
+                },
+                {
+                    "select": {
+                        "input": "lip_type",
+                        "item": "Light"
+                    }
+                },
+                {
+                    "model": 0
+                }
             ]
         },
         {
             "name": "bin-label-options-dialog",
             "output": "tools/screenshots/dialogs",
             "command": "bin",
-            "values": {"bin_width": 2, "bin_length": 1, "bin_height": 3, "bin_has_tab": true, "bin_tab_length": 2},
-            "inputs": ["bin_tab_label_text", "bin_tab_label_bold"],
+            "values": {
+                "bin_width": 2,
+                "bin_length": 1,
+                "bin_height": 3,
+                "bin_has_tab": true,
+                "bin_tab_length": 2
+            },
+            "inputs": [
+                "bin_tab_label_text",
+                "bin_tab_label_bold"
+            ],
             "steps": [
-                {"wait": 1200},
-                {"type": {"input": "bin_tab_label_text", "text": "M3 screws"}},
-                {"model": 1},
-                {"wait": 1200},
-                {"select": {"input": "bin_tab_label_icon", "item": "Socket head screw"}},
-                {"model": 2},
-                {"wait": 1200},
-                {"select": {"input": "bin_tab_label_style", "item": "Engraved"}},
-                {"model": 3},
-                {"wait": 1200},
-                {"select": {"input": "bin_tab_label_style", "item": "Embossed"}},
-                {"model": 4},
-                {"wait": 1200},
-                {"select": {"input": "bin_tab_label_style", "item": "Outline"}},
-                {"model": 2},
-                {"wait": 600},
-                {"select": {"input": "bin_tab_label_icon", "item": "None"}},
-                {"model": 1},
-                {"wait": 600},
-                {"type": {"input": "bin_tab_label_text", "text": ""}},
-                {"model": 0}
+                {
+                    "wait": 1200
+                },
+                {
+                    "type": {
+                        "input": "bin_tab_label_text",
+                        "text": "M3 screws"
+                    }
+                },
+                {
+                    "model": 1
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "select": {
+                        "input": "bin_tab_label_icon",
+                        "item": "Socket head screw"
+                    }
+                },
+                {
+                    "model": 2
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "select": {
+                        "input": "bin_tab_label_style",
+                        "item": "Engraved"
+                    }
+                },
+                {
+                    "model": 3
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "select": {
+                        "input": "bin_tab_label_style",
+                        "item": "Embossed"
+                    }
+                },
+                {
+                    "model": 4
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "select": {
+                        "input": "bin_tab_label_style",
+                        "item": "Outline"
+                    }
+                },
+                {
+                    "model": 2
+                },
+                {
+                    "wait": 600
+                },
+                {
+                    "select": {
+                        "input": "bin_tab_label_icon",
+                        "item": "None"
+                    }
+                },
+                {
+                    "model": 1
+                },
+                {
+                    "wait": 600
+                },
+                {
+                    "type": {
+                        "input": "bin_tab_label_text",
+                        "text": ""
+                    }
+                },
+                {
+                    "model": 0
+                }
             ]
         },
         {
@@ -314,7 +1205,9 @@
             "values": {
                 "sizing_mode_dropdown": "Fill area"
             },
-            "inputs": ["layout_browser"]
+            "inputs": [
+                "layout_browser"
+            ]
         },
         {
             "name": "baseplate-fill-left-front",
@@ -324,7 +1217,9 @@
                 "fill_align_x": "Left",
                 "fill_align_y": "Front"
             },
-            "inputs": ["layout_browser"]
+            "inputs": [
+                "layout_browser"
+            ]
         },
         {
             "name": "baseplate-fill-no-half-cells",
@@ -333,7 +1228,414 @@
                 "sizing_mode_dropdown": "Fill area",
                 "fill_half_cells": false
             },
-            "inputs": ["layout_browser"]
+            "inputs": [
+                "layout_browser"
+            ]
+        },
+        {
+            "name": "bin-sliding-lid-output-dialog",
+            "output": "tools/screenshots/dialogs",
+            "command": "bin",
+            "values": {
+                "bin_width": 1,
+                "bin_length": 2,
+                "bin_height": 3,
+                "bin_sliding_lid_group": true,
+                "bin_has_sliding_lid": false
+            },
+            "inputs": [
+                "bin_sliding_lid_group:header",
+                "bin_sliding_lid_output"
+            ],
+            "steps": [
+                {
+                    "wait": 1000
+                },
+                {
+                    "click": "bin_has_sliding_lid"
+                },
+                {
+                    "model": 1
+                },
+                {
+                    "wait": 1000
+                },
+                {
+                    "select": {
+                        "input": "bin_sliding_lid_output",
+                        "item": "Bin and lid (side by side)"
+                    }
+                },
+                {
+                    "model": 2
+                },
+                {
+                    "wait": 1000
+                },
+                {
+                    "select": {
+                        "input": "bin_sliding_lid_output",
+                        "item": "Bin only"
+                    }
+                },
+                {
+                    "model": 3
+                },
+                {
+                    "wait": 1000
+                },
+                {
+                    "select": {
+                        "input": "bin_sliding_lid_output",
+                        "item": "Lid only"
+                    }
+                },
+                {
+                    "model": 4
+                },
+                {
+                    "wait": 1100
+                },
+                {
+                    "click": "bin_has_sliding_lid"
+                },
+                {
+                    "model": 0
+                }
+            ]
+        },
+        {
+            "name": "bin-sliding-lid-side-lip-dialog",
+            "output": "tools/screenshots/dialogs",
+            "command": "bin",
+            "values": {
+                "bin_width": 1,
+                "bin_length": 2,
+                "bin_height": 3,
+                "bin_sliding_lid_group": true,
+                "bin_has_sliding_lid": true
+            },
+            "inputs": [
+                "bin_sliding_lid_side_lip_style",
+                "bin_sliding_lid_full_height_chamfer"
+            ],
+            "steps": [
+                {
+                    "wait": 1100
+                },
+                {
+                    "select": {
+                        "input": "bin_sliding_lid_side_lip_style",
+                        "item": "Chamfer"
+                    }
+                },
+                {
+                    "model": 1
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "type": {
+                        "input": "bin_sliding_lid_lip_angle",
+                        "text": "45"
+                    }
+                },
+                {
+                    "model": 2
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "click": "bin_sliding_lid_full_height_chamfer"
+                },
+                {
+                    "model": 3
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "click": "bin_sliding_lid_full_height_chamfer"
+                },
+                {
+                    "type": {
+                        "input": "bin_sliding_lid_lip_angle",
+                        "text": "90"
+                    }
+                },
+                {
+                    "select": {
+                        "input": "bin_sliding_lid_side_lip_style",
+                        "item": "Rounded"
+                    }
+                },
+                {
+                    "model": 0
+                }
+            ]
+        },
+        {
+            "name": "bin-sliding-lid-drop-dialog",
+            "output": "tools/screenshots/dialogs",
+            "command": "bin",
+            "values": {
+                "bin_width": 1,
+                "bin_length": 2,
+                "bin_height": 3,
+                "bin_sliding_lid_group": true,
+                "bin_has_sliding_lid": true
+            },
+            "inputs": [
+                "bin_sliding_lid_pull_style",
+                "bin_sliding_lid_thickness"
+            ],
+            "steps": [
+                {
+                    "wait": 1100
+                },
+                {
+                    "type": {
+                        "input": "bin_sliding_lid_headroom",
+                        "text": "1.5"
+                    }
+                },
+                {
+                    "model": 1
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "type": {
+                        "input": "bin_sliding_lid_headroom",
+                        "text": "3"
+                    }
+                },
+                {
+                    "model": 2
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "type": {
+                        "input": "bin_sliding_lid_headroom",
+                        "text": "0"
+                    }
+                },
+                {
+                    "model": 0
+                }
+            ]
+        },
+        {
+            "name": "bin-sliding-lid-clearance-dialog",
+            "output": "tools/screenshots/dialogs",
+            "command": "bin",
+            "values": {
+                "bin_width": 1,
+                "bin_length": 2,
+                "bin_height": 3,
+                "bin_sliding_lid_group": true,
+                "bin_has_sliding_lid": true,
+                "bin_sliding_lid_clearance": "0.1 mm"
+            },
+            "inputs": [
+                "bin_sliding_lid_min_support",
+                "bin_sliding_lid_front_support_enabled"
+            ],
+            "steps": [
+                {
+                    "wait": 1100
+                },
+                {
+                    "type": {
+                        "input": "bin_sliding_lid_clearance",
+                        "text": "0.2"
+                    }
+                },
+                {
+                    "model": 1
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "type": {
+                        "input": "bin_sliding_lid_clearance",
+                        "text": "0.6"
+                    }
+                },
+                {
+                    "model": 2
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "type": {
+                        "input": "bin_sliding_lid_clearance",
+                        "text": "0.1"
+                    }
+                },
+                {
+                    "model": 0
+                }
+            ]
+        },
+        {
+            "name": "bin-sliding-lid-front-support-dialog",
+            "output": "tools/screenshots/dialogs",
+            "command": "bin",
+            "values": {
+                "bin_width": 1,
+                "bin_length": 2,
+                "bin_height": 3,
+                "bin_sliding_lid_group": true,
+                "bin_has_sliding_lid": true,
+                "bin_sliding_lid_output": "Bin only",
+                "bin_sliding_lid_front_support_enabled": false
+            },
+            "inputs": [
+                "bin_sliding_lid_clearance",
+                "bin_sliding_lid_nubs_enabled"
+            ],
+            "steps": [
+                {
+                    "wait": 1000
+                },
+                {
+                    "click": "bin_sliding_lid_front_support_enabled"
+                },
+                {
+                    "model": 1
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "type": {
+                        "input": "bin_sliding_lid_front_support_width",
+                        "text": "8"
+                    }
+                },
+                {
+                    "model": 2
+                },
+                {
+                    "wait": 1200
+                },
+                {
+                    "type": {
+                        "input": "bin_sliding_lid_front_support_width",
+                        "text": "3.5"
+                    }
+                },
+                {
+                    "click": "bin_sliding_lid_front_support_enabled"
+                },
+                {
+                    "model": 0
+                }
+            ]
+        },
+        {
+            "name": "bin-sliding-lid-window-dialog",
+            "output": "tools/screenshots/dialogs",
+            "command": "bin",
+            "values": {
+                "bin_width": 1,
+                "bin_length": 2,
+                "bin_height": 3,
+                "bin_sliding_lid_group": true,
+                "bin_has_sliding_lid": true
+            },
+            "inputs": [
+                "bin_sliding_lid_cutout_enabled",
+                "bin_sliding_lid_cutout_offset_y"
+            ],
+            "steps": [
+                {
+                    "wait": 900
+                },
+                {
+                    "click": "bin_sliding_lid_cutout_enabled"
+                },
+                {
+                    "model": 1
+                },
+                {
+                    "wait": 900
+                },
+                {
+                    "type": {
+                        "input": "bin_sliding_lid_cutout_width",
+                        "text": "26"
+                    }
+                },
+                {
+                    "model": 2
+                },
+                {
+                    "wait": 900
+                },
+                {
+                    "type": {
+                        "input": "bin_sliding_lid_cutout_length",
+                        "text": "36"
+                    }
+                },
+                {
+                    "model": 3
+                },
+                {
+                    "wait": 900
+                },
+                {
+                    "type": {
+                        "input": "bin_sliding_lid_cutout_radius",
+                        "text": "2"
+                    }
+                },
+                {
+                    "model": 4
+                },
+                {
+                    "wait": 900
+                },
+                {
+                    "type": {
+                        "input": "bin_sliding_lid_cutout_offset_x",
+                        "text": "4"
+                    }
+                },
+                {
+                    "model": 5
+                },
+                {
+                    "wait": 900
+                },
+                {
+                    "type": {
+                        "input": "bin_sliding_lid_cutout_offset_y",
+                        "text": "-15"
+                    }
+                },
+                {
+                    "model": 6
+                },
+                {
+                    "wait": 1100
+                },
+                {
+                    "click": "bin_sliding_lid_cutout_enabled"
+                },
+                {
+                    "model": 0
+                }
+            ]
         }
     ]
 }

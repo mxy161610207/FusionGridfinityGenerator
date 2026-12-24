@@ -1,0 +1,28 @@
+{
+    "description": "1x2x3U lid drop 0.0 mm (0.8 actual)",
+    "extends": "_bin-sliding-lid.json",
+    "view": {
+        "eye": [
+            55,
+            -100,
+            48
+        ],
+        "target": [
+            20.75,
+            41.75,
+            12
+        ],
+        "up": [
+            0,
+            0,
+            1
+        ]
+    },
+    "settings": {
+        "slidingLidHeadroom": 0.0
+    },
+    "section": {
+        "plane": "xz",
+        "flip": true
+    }
+}

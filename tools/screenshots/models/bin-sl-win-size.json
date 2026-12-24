@@ -1,0 +1,26 @@
+{
+    "description": "1x2x3U lid window 26x36",
+    "extends": "_bin-sliding-lid.json",
+    "view": {
+        "eye": [
+            132,
+            -84,
+            182
+        ],
+        "target": [
+            20.75,
+            41.75,
+            10.0
+        ],
+        "up": [
+            0,
+            0,
+            1
+        ]
+    },
+    "settings": {
+        "slidingLidCutoutEnabled": true,
+        "slidingLidCutoutWidth": 26.0,
+        "slidingLidCutoutLength": 36.0
+    }
+}

@@ -1,0 +1,29 @@
+{
+    "description": "1x2x3U track clearance 0.1 mm",
+    "extends": "_bin-sliding-lid.json",
+    "view": {
+        "eye": [
+            20.75,
+            -10.75,
+            13.0
+        ],
+        "target": [
+            20.75,
+            41.75,
+            13.0
+        ],
+        "up": [
+            0,
+            0,
+            1
+        ]
+    },
+    "settings": {
+        "slidingLidClearance": 0.1
+    },
+    "camera": "perspective",
+    "section": {
+        "plane": "xz",
+        "flip": true
+    }
+}

@@ -128,14 +128,17 @@ def checkSection(section) -> dict | None:
         return None
     if not isinstance(section, dict):
         raise PresetError('a section is an object with a plane')
-    unknown = [key for key in section if key not in ['plane', 'flip']]
+    unknown = [key for key in section if key not in ['plane', 'flip', 'offset']]
     if unknown:
         raise PresetError(f'unknown section keys {unknown}')
     if section.get('plane') not in SECTION_PLANES:
         raise PresetError(f'section plane is one of {", ".join(SECTION_PLANES)}')
     if not isinstance(section.get('flip', False), bool):
         raise PresetError('section flip is true or false')
-    return {'plane': section['plane'], 'flip': section.get('flip', False)}
+    offset = section.get('offset')
+    if offset is not None and (isinstance(offset, bool) or not isinstance(offset, (int, float))):
+        raise PresetError('section offset is a number, in mm')
+    return {'plane': section['plane'], 'flip': section.get('flip', False), 'offset': offset}
 
 def checkDifference(difference) -> dict | None:
     """Settings changed from the preset's, as a test case's, and a color, '#rrggbb'"""

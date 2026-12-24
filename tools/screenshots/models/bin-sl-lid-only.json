@@ -1,0 +1,24 @@
+{
+    "description": "1x2x3U sliding lid only",
+    "extends": "_bin-sliding-lid.json",
+    "view": {
+        "eye": [
+            95,
+            -60,
+            75
+        ],
+        "target": [
+            20.75,
+            41.75,
+            1
+        ],
+        "up": [
+            0,
+            0,
+            1
+        ]
+    },
+    "settings": {
+        "slidingLidOutput": "Lid only"
+    }
+}

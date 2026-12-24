@@ -1,0 +1,24 @@
+{
+    "description": "1x2x3U sliding lid closed",
+    "extends": "_bin-sliding-lid.json",
+    "view": {
+        "eye": [
+            115,
+            -75,
+            85
+        ],
+        "target": [
+            20.75,
+            41.75,
+            10
+        ],
+        "up": [
+            0,
+            0,
+            1
+        ]
+    },
+    "settings": {
+        "slidingLidOutput": "Bin and lid (closed)"
+    }
+}
