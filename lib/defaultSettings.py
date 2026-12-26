@@ -123,8 +123,34 @@ BASEPLATE = {
     'hasJointOrigins': False,
 }
 
+ACCESSORY = {
+    'baseWidth': 42.0,
+    'baseLength': 42.0,
+    'xyClearance': 0.25,
+    'widthUnits': 2,
+    'lengthUnits': 1,
+    'placement': 'Snap to free spot',
+    'accessoryType': 'Shelled bin floor leveler',
+    # Shelled bin floor leveler (own default wall thickness)
+    'levelerBinWallThickness': 0.55,
+    'levelerOutput': 'Unified (cells + sheet)',
+    'levelerClearance': 0.15,
+    'levelerShellThickness': 0.8,
+    'levelerSheetThickness': 0.4,
+    'levelerEdgeNotch': True,
+    # Divided bin drop-in cover (own default wall thickness)
+    'coverBinWallThickness': 1.2,
+    'coverWallClearance': 0.3,
+    'coverThickness': 0.4,
+    'coverPullRadius': 7.0,
+    'coverPullSlotWidth': 0.8,
+    'coverPullPairDistance': 8.0,
+    'coverPullTabs': [{'u': 0.8, 'v': 0.5, 'style': 'Right'}],
+}
+
 # by generator, see configJson.GENERATOR_BIN
 SETTINGS = {
     'bin': BIN,
     'baseplate': BASEPLATE,
+    'accessory': ACCESSORY,
 }

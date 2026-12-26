@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../../lib/ui/html/dialog.css">
+<style>
+    :root {
+        --text: #3c3c3c;
+        --muted: #8a8a8a;
+        --card: #4e79a7;
+        --card-edge: #2f5277;
+        --grid: rgba(255, 255, 255, 0.25);
+        --slot: #ffffff;
+        --dot: #ffb84d;
+        --field: #ffffff;
+        --field-border: #b8b8b8;
+        --btn-bg: #e8e8e8;
+        --btn-hover: #d8d8d8;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --text: #e2e2e2;
+            --muted: #9a9a9a;
+            --card: #5b8cc4;
+            --card-edge: #a9c6e8;
+            --grid: rgba(255, 255, 255, 0.22);
+            --slot: #1b222c;
+            --dot: #ffb84d;
+            --field: #2b2b2b;
+            --field-border: #5a5a5a;
+            --btn-bg: #3c3c3c;
+            --btn-hover: #4c4c4c;
+        }
+    }
+    body {
+        margin: 0;
+        padding: 4px 2px;
+        color: var(--text);
+        font-size: 12px;
+    }
+    #preview svg {
+        display: block;
+        margin: 0 auto 6px;
+        max-width: 100%;
+        height: auto;
+    }
+    .rows {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 6px;
+    }
+    .row {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+    .row label {
+        font-size: 11px;
+        color: var(--muted);
+    }
+    .row input[type=number] {
+        width: 52px;
+        padding: 2px 4px;
+        border: 1px solid var(--field-border);
+        border-radius: 3px;
+        background: var(--field);
+        color: var(--text);
+        font: inherit;
+    }
+    .row select {
+        flex: 1;
+        min-width: 0;
+        padding: 2px 4px;
+        border: 1px solid var(--field-border);
+        border-radius: 3px;
+        background: var(--field);
+        color: var(--text);
+        font: inherit;
+    }
+    button {
+        border: 1px solid var(--field-border);
+        border-radius: 3px;
+        background: var(--btn-bg);
+        color: var(--text);
+        padding: 2px 8px;
+        cursor: pointer;
+        font: inherit;
+    }
+    button:hover {
+        background: var(--btn-hover);
+    }
+    .remove {
+        padding: 2px 6px;
+    }
+    .actions {
+        display: flex;
+        justify-content: flex-start;
+    }
+</style>
+</head>
+<body>
+<div id="preview"></div>
+<div class="rows" id="rows"></div>
+<div class="actions">
+    <button id="addBtn" type="button">+ Add pull tab</button>
+</div>
+<script src="../../../lib/ui/html/fusionBridge.js"></script>
+<script>
+const STYLES = ['Up', 'Down', 'Up/Down pair', 'Left', 'Right', 'Left/Right pair'];
+let state = {
+    n: 2, m: 1, wCard: 80.5, lCard: 38.5, rCard: 2.25,
+    pullR: 7.0, slotW: 0.8, pairDist: 8.0,
+    tabs: [{ u: 0.8, v: 0.5, style: 'Right' }]
+};
+
+function expandTab(tab) {
+    const half = state.pairDist * 0.5;
+    switch (tab.style) {
+        case 'Up': return [[0, 0, Math.PI / 2]];
+        case 'Down': return [[0, 0, -Math.PI / 2]];
+        case 'Up/Down pair': return [[0, half, Math.PI / 2], [0, -half, -Math.PI / 2]];
+        case 'Right': return [[0, 0, 0]];
+        case 'Left': return [[0, 0, Math.PI]];
+        case 'Left/Right pair': return [[half, 0, 0], [-half, 0, Math.PI]];
+        default: return [[0, 0, Math.PI / 2]];
+    }
+}
+
+function crescentPath(cx, cy, rIn, slotW, ang, toSvg) {
+    const rOut = rIn + slotW;
+    const ux = Math.cos(ang), uy = Math.sin(ang);
+    const px = -uy, py = ux;
+    const P = (along, perp) => toSvg(cx + ux * along + px * perp, cy + uy * along + py * perp);
+    const angOff = Math.asin(Math.min(0.95, slotW / rOut));
+    const perpOut = rOut * Math.cos(angOff);
+    const pi0 = P(0, -rIn), pi1 = P(0, rIn);
+    const po0 = P(-slotW, -perpOut), po1 = P(-slotW, perpOut);
+    const s0 = P(-slotW, rIn), s1 = P(-slotW, -rIn);
+    return `M ${pi0[0].toFixed(1)},${pi0[1].toFixed(1)} `
+        + `A ${rIn.toFixed(2)},${rIn.toFixed(2)} 0 0 0 ${pi1[0].toFixed(1)},${pi1[1].toFixed(1)} `
+        + `L ${s0[0].toFixed(1)},${s0[1].toFixed(1)} `
+        + `L ${po1[0].toFixed(1)},${po1[1].toFixed(1)} `
+        + `A ${rOut.toFixed(2)},${rOut.toFixed(2)} 0 0 1 ${po0[0].toFixed(1)},${po0[1].toFixed(1)} `
+        + `L ${s1[0].toFixed(1)},${s1[1].toFixed(1)} Z`;
+}
+
+function renderPreview() {
+    const W = state.wCard, L = state.lCard;
+    const padL = 12, padR = 4, padT = 4, padB = 12;
+    const vbW = W + padL + padR, vbH = L + padT + padB;
+    const toSvg = (x, y) => [x + padL, L - y + padT];
+    const parts = [];
+    parts.push(`<svg viewBox="0 0 ${vbW.toFixed(1)} ${vbH.toFixed(1)}" width="340" height="${Math.max(96, Math.min(210, Math.round(340 * vbH / vbW)))}">`);
+    parts.push(`<rect x="${padL}" y="${padT}" width="${W.toFixed(2)}" height="${L.toFixed(2)}" rx="${state.rCard.toFixed(2)}" fill="var(--card)" stroke="var(--card-edge)" stroke-width="0.6"/>`);
+    for (let i = 1; i < state.n; i++) {
+        const x = padL + (W * i / state.n);
+        parts.push(`<line x1="${x.toFixed(2)}" y1="${padT}" x2="${x.toFixed(2)}" y2="${(padT + L).toFixed(2)}" stroke="var(--grid)" stroke-width="0.45" stroke-dasharray="2 2"/>`);
+    }
+    for (let j = 1; j < state.m; j++) {
+        const y = padT + (L * j / state.m);
+        parts.push(`<line x1="${padL}" y1="${y.toFixed(2)}" x2="${(padL + W).toFixed(2)}" y2="${y.toFixed(2)}" stroke="var(--grid)" stroke-width="0.45" stroke-dasharray="2 2"/>`);
+    }
+    for (const tab of state.tabs) {
+        const tx = Math.max(0, Math.min(1, Number(tab.u) || 0)) * W;
+        const ty = Math.max(0, Math.min(1, Number(tab.v) || 0)) * L;
+        const arcs = expandTab(tab);
+        for (const [dx, dy, ang] of arcs) {
+            const ax = tx + dx, ay = ty + dy;
+            parts.push(`<path d="${crescentPath(ax, ay, state.pullR, state.slotW, ang, toSvg)}" fill="var(--slot)"/>`);
+        }
+        const [dotX, dotY] = toSvg(tx, ty);
+        parts.push(`<circle cx="${dotX.toFixed(1)}" cy="${dotY.toFixed(1)}" r="1.2" fill="var(--dot)"/>`);
+    }
+    const nx = (padL + W * 0.5).toFixed(1);
+    const ny = (padT + L + 8.5).toFixed(1);
+    const mx = 6.5;
+    const my = (padT + L * 0.5).toFixed(1);
+    const fontSize = Math.max(4.0, Math.min(5.8, Math.min(vbW, vbH) * 0.085)).toFixed(1);
+    parts.push(`<text x="${nx}" y="${ny}" fill="var(--muted)" font-size="${fontSize}" text-anchor="middle" dominant-baseline="middle">N (← Left / Right →)</text>`);
+    parts.push(`<text x="${mx}" y="${my}" fill="var(--muted)" font-size="${fontSize}" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 ${mx} ${my})">M (↓ Down / Up ↑)</text>`);
+    parts.push('</svg>');
+    document.getElementById('preview').innerHTML = parts.join('');
+}
+
+function notify() {
+    renderPreview();
+    fusionBridge.send('update_tabs', state.tabs);
+}
+
+function renderRows() {
+    const container = document.getElementById('rows');
+    container.innerHTML = '';
+    state.tabs.forEach((tab, idx) => {
+        const row = document.createElement('div');
+        row.className = 'row';
+
+        const lu = document.createElement('label'); lu.textContent = 'N';
+        const iu = document.createElement('input');
+        iu.type = 'number'; iu.min = '0'; iu.max = '1'; iu.step = '0.05'; iu.value = Number(tab.u).toFixed(2);
+        iu.onchange = () => { tab.u = Math.max(0, Math.min(1, parseFloat(iu.value) || 0)); iu.value = tab.u.toFixed(2); notify(); };
+
+        const lv = document.createElement('label'); lv.textContent = 'M';
+        const iv = document.createElement('input');
+        iv.type = 'number'; iv.min = '0'; iv.max = '1'; iv.step = '0.05'; iv.value = Number(tab.v).toFixed(2);
+        iv.onchange = () => { tab.v = Math.max(0, Math.min(1, parseFloat(iv.value) || 0)); iv.value = tab.v.toFixed(2); notify(); };
+
+        const sel = document.createElement('select');
+        STYLES.forEach(s => {
+            const opt = document.createElement('option');
+            opt.value = s; opt.textContent = s;
+            if (s === tab.style) opt.selected = true;
+            sel.appendChild(opt);
+        });
+        sel.onchange = () => { tab.style = sel.value; notify(); };
+
+        const rm = document.createElement('button');
+        rm.type = 'button'; rm.className = 'remove'; rm.textContent = '×';
+        rm.onclick = () => { state.tabs.splice(idx, 1); renderRows(); notify(); };
+
+        row.append(lu, iu, lv, iv, sel, rm);
+        container.appendChild(row);
+    });
+}
+
+document.getElementById('addBtn').onclick = () => {
+    const defaultStyle = state.wCard >= state.lCard ? 'Right' : 'Up';
+    state.tabs.push({ u: 0.5, v: 0.5, style: defaultStyle });
+    renderRows();
+    notify();
+};
+
+fusionBridge.connect((data) => {
+    if (!data) return;
+    state = { ...state, ...data };
+    if (!Array.isArray(state.tabs)) state.tabs = [];
+    renderRows();
+    renderPreview();
+}, () => {
+    renderPreview();
+});
+</script>
+</body>
+</html>

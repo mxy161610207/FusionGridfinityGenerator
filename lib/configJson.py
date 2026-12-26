@@ -9,6 +9,7 @@ import math
 
 GENERATOR_BIN = 'bin'
 GENERATOR_BASEPLATE = 'baseplate'
+GENERATOR_ACCESSORY = 'accessory'
 
 # the rest are counts, base or height units, flags and names, kept as they are
 MM_FIELDS = {
@@ -27,18 +28,30 @@ MM_FIELDS = {
         'verticalClearance', 'connectionHoleSize', 'areaWidth', 'areaLength', 'plateEdgeClearance',
         'bedWidth', 'bedLength', 'bedMargin',
     },
+    GENERATOR_ACCESSORY: {
+        'baseWidth', 'baseLength', 'xyClearance',
+        'levelerBinWallThickness', 'levelerClearance', 'levelerShellThickness', 'levelerSheetThickness',
+        'coverBinWallThickness', 'coverWallClearance', 'coverThickness',
+        'coverPullRadius', 'coverPullSlotWidth', 'coverPullPairDistance',
+    },
 }
 DEGREE_FIELDS = {
     GENERATOR_BIN: {'tabOverhangAngle', 'tabTopAngle', 'slidingLidLipAngle'},
     GENERATOR_BASEPLATE: set(),
+    GENERATOR_ACCESSORY: set(),
 }
 # lists of cells, JSON has no tuples
 CELL_LIST_FIELDS = {
     GENERATOR_BIN: {'shapeCells'},
     GENERATOR_BASEPLATE: set(),
+    GENERATOR_ACCESSORY: set(),
 }
 
-GENERATOR_TITLES = {GENERATOR_BIN: 'bin', GENERATOR_BASEPLATE: 'baseplate'}
+GENERATOR_TITLES = {
+    GENERATOR_BIN: 'bin',
+    GENERATOR_BASEPLATE: 'baseplate',
+    GENERATOR_ACCESSORY: 'accessory',
+}
 
 if __package__:
     from . import i18n
@@ -55,6 +68,7 @@ RENAMED_FIELDS = {
     GENERATOR_BIN: {},
     # the whole gap between plates, now how far each plate's edge stops short of the grid line
     GENERATOR_BASEPLATE: {'plateClearance': ('plateEdgeClearance', 0.5)},
+    GENERATOR_ACCESSORY: {},
 }
 
 # settings older versions didn't have, with the value the bins and baseplates they built have. A bin's tag without one
@@ -94,6 +108,7 @@ ADDED_FIELDS = {
         'slidingLidCutoutOffsetY': 0.0,
     },
     GENERATOR_BASEPLATE: {},
+    GENERATOR_ACCESSORY: {},
 }
 
 def renamedSettings(generator: str, settings: dict) -> dict:

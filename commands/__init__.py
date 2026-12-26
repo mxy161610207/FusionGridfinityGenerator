@@ -5,6 +5,7 @@
 # You need to use aliases (import "entry" as "my_module") assuming you have the default module named "entry".
 from .commandCreateBin import entry as commandCreateBin
 from .commandCreateBaseplate import entry as commandCreateBaseplate
+from .commandCreateAccessory import entry as commandCreateAccessory
 from .commandShowSettings import entry as commandShowSettings
 from .commandExport import entry as commandExport
 from .commandSnapshotTests import entry as commandSnapshotTests
@@ -18,6 +19,7 @@ from ..lib.ui import selection
 commands = [
     commandCreateBin,
     commandCreateBaseplate,
+    commandCreateAccessory,
     commandShowSettings,
     commandExport,
 ]

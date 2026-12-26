@@ -6,6 +6,7 @@ import os
 TAG_GROUP = 'LevMishin.GridfinityGenerator'
 TAG_BIN = 'bin'
 TAG_BASEPLATE = 'baseplate'
+TAG_ACCESSORY = 'accessory'
 # on a user parameter of a bin, the config field its value is, see tagParameterField
 TAG_PARAMETER_FIELD = 'parameterField'
 
@@ -79,7 +80,7 @@ def tagBody(body: adsk.fusion.BRepBody, tagName: str, settings: list[dict] = Non
 
 def readBodyTag(body: adsk.fusion.BRepBody) -> tuple[str, dict] | None:
     """Which generator tagged the body and the tag value, none for bodies it didn't generate"""
-    for tagName in (TAG_BIN, TAG_BASEPLATE):
+    for tagName in (TAG_BIN, TAG_BASEPLATE, TAG_ACCESSORY):
         attribute = body.attributes.itemByName(TAG_GROUP, tagName)
         if attribute is not None:
             return (tagName, parseTagValue(attribute.value))
